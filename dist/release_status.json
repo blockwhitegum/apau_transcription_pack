@@ -1,0 +1,63 @@
+{
+  "version": "6.0",
+  "as_of": "2026-12-14",
+  "status": "PRIVATE_PILOT_PENDING_LISTENING_AND_RIGHTS_REVIEW",
+  "tasks": [
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "U05",
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05"
+  ],
+  "main_mix_seconds": 534.504,
+  "listening_fields": 59,
+  "midi_repair_sections": 20,
+  "evidence_checks": {
+    "listening": 20,
+    "text": 20
+  },
+  "scoring": {
+    "automated_max": 70,
+    "evidence_max": 30,
+    "scored_model_runs": 0,
+    "signed_off_reference_sections": 0
+  },
+  "integrity": {
+    "manifest": "dist/manifest.json",
+    "manifest_sha256": "f7aad80ce234aa82b6397614f6d6eecbf0e4d0bd8af877dc55540e0110d7eaca",
+    "files": 156,
+    "wav_count": 14,
+    "midi_count": 10,
+    "media_byte_identical_to_local_v6": true,
+    "workbook_tabs": 13,
+    "formula_cache_checks": 40,
+    "offline_desk_checks": {
+      "media_paths": 14,
+      "listening_windows": 53,
+      "synth_preview_operations": 34
+    }
+  },
+  "local_tests": {
+    "scoring_regressions_passed": 80,
+    "release_checks_passed": 5,
+    "verified_candidate_archives": 10,
+    "verified_evaluator_archives": 10,
+    "unpacked_reference_runs_pending_review": 10,
+    "mock_votes_only": true
+  },
+  "pending": [
+    "human_reference_listening_and_signoff",
+    "native_reaper_roundtrip",
+    "interactive_browser_playback",
+    "blind_model_evaluation",
+    "public_redistribution_clearance",
+    "organizer_delivery_format_confirmation"
+  ],
+  "training_use": false,
+  "submitted_to_organizer": false
+}
