@@ -1,0 +1,208 @@
+{
+  "deliverables": [
+    "report.md"
+  ],
+  "sections": {
+    "A": "校准两遍",
+    "B": "查第一次失配",
+    "C": "贝斯另审",
+    "D": "写出实际改法"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "听音",
+    "C": "文本",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "fields": {
+    "heads_s": {
+      "meaning": "两遍第一字起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.12,
+      "points": 6,
+      "requires": []
+    },
+    "drop_s": {
+      "meaning": "两次下行落音起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.11,
+      "points": 6,
+      "requires": []
+    },
+    "drop": {
+      "meaning": "这两个落音的 MIDI",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "drop_s"
+      ]
+    },
+    "trial": {
+      "meaning": "建议试移调半音数",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 2,
+      "requires": [
+        "drop",
+        "heads_s"
+      ]
+    },
+    "long1_s": {
+      "meaning": "第一遍三枚长音起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.135,
+      "points": 6,
+      "requires": []
+    },
+    "long2_s": {
+      "meaning": "第二遍三枚长音起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.135,
+      "points": 6,
+      "requires": []
+    },
+    "long1": {
+      "meaning": "第一遍长音 MIDI 序列",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 3,
+      "requires": [
+        "long1_s"
+      ]
+    },
+    "long2": {
+      "meaning": "第二遍长音 MIDI 序列",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 3,
+      "requires": [
+        "long2_s"
+      ]
+    },
+    "break_no": {
+      "meaning": "首次失配序号，从 1 数起，均相同写 0",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 2,
+      "requires": [
+        "trial",
+        "long1",
+        "long2"
+      ]
+    },
+    "low": {
+      "meaning": "按两遍顺序，选有独立线或无独立线",
+      "format": "array",
+      "options": [
+        "有独立线",
+        "无独立线"
+      ],
+      "full_tolerance": null,
+      "points": 6,
+      "requires": [
+        "heads_s"
+      ]
+    },
+    "low_s": {
+      "meaning": "两遍首音秒数，无独立线的位置填 null",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.135,
+      "points": 6,
+      "requires": [
+        "heads_s"
+      ]
+    },
+    "bass_plan": {
+      "meaning": "贝斯处理",
+      "format": "string",
+      "options": [
+        "照抄",
+        "另写"
+      ],
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "low",
+        "low_s"
+      ]
+    },
+    "tail_delta": {
+      "meaning": "实唱半音差",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "long1",
+        "long2"
+      ]
+    },
+    "edit_delta": {
+      "meaning": "对已移调稿再改的半音数",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "tail_delta",
+        "trial"
+      ]
+    },
+    "check_s": {
+      "meaning": "第二遍尾长音中段取样时刻（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.29,
+      "points": 4,
+      "requires": []
+    },
+    "vocal_plan": {
+      "meaning": "主唱处理",
+      "format": "string",
+      "options": [
+        "整句平移",
+        "局部重写",
+        "整句作废"
+      ],
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "break_no",
+        "edit_delta",
+        "check_s"
+      ]
+    }
+  },
+  "review_requires": {
+    "A": [
+      "heads_s",
+      "drop_s"
+    ],
+    "B": [
+      "long1_s",
+      "long2_s"
+    ],
+    "C": [
+      "low",
+      "low_s"
+    ],
+    "D": [
+      "edit_delta",
+      "check_s"
+    ]
+  }
+}

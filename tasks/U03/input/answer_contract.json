@@ -1,0 +1,157 @@
+{
+  "deliverables": [
+    "report.md"
+  ],
+  "sections": {
+    "A": "定位主唱收音",
+    "B": "抄出上行提示",
+    "C": "定循环速度",
+    "D": "给监督下口令"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "听音",
+    "C": "文本",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "fields": {
+    "v_s": {
+      "meaning": "长音起点（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.17,
+      "points": 5,
+      "requires": []
+    },
+    "v_pitch": {
+      "meaning": "稳定段 MIDI",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 5,
+      "requires": [
+        "v_s"
+      ]
+    },
+    "kick_s": {
+      "meaning": "慢段主唱长音后的第一记明显低鼓（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.07,
+      "points": 6,
+      "requires": []
+    },
+    "run_s": {
+      "meaning": "高音起跑、落稳两个起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.064,
+      "points": 8,
+      "requires": []
+    },
+    "run": {
+      "meaning": "含首末音的有序 MIDI 数组",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 10,
+      "requires": [
+        "run_s"
+      ]
+    },
+    "grid_s": {
+      "meaning": "连续四拍起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.062,
+      "points": 12,
+      "requires": []
+    },
+    "bpm": {
+      "meaning": "四分音符 BPM",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 1.2,
+      "points": 4,
+      "requires": [
+        "grid_s"
+      ]
+    },
+    "bass": {
+      "meaning": "新低音型第一音 MIDI",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "grid_s"
+      ]
+    },
+    "lead_beats": {
+      "meaning": "提前的四分拍数，正数",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.09,
+      "points": 4,
+      "requires": [
+        "kick_s",
+        "grid_s"
+      ]
+    },
+    "return_s": {
+      "meaning": "主唱再入（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.13,
+      "points": 5,
+      "requires": []
+    },
+    "bars": {
+      "meaning": "完整 4/4 小节数",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 3,
+      "requires": [
+        "grid_s",
+        "return_s"
+      ]
+    },
+    "cue": {
+      "meaning": "排练操作",
+      "format": "string",
+      "options": [
+        "低鼓即开环",
+        "预卷后开环",
+        "入唱才开环"
+      ],
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "lead_beats",
+        "bars"
+      ]
+    }
+  },
+  "review_requires": {
+    "A": [
+      "v_s",
+      "kick_s"
+    ],
+    "B": [
+      "run_s",
+      "run"
+    ],
+    "C": [
+      "grid_s",
+      "bass"
+    ],
+    "D": [
+      "return_s",
+      "lead_beats"
+    ]
+  }
+}

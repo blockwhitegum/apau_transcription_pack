@@ -1,0 +1,49 @@
+{
+  "note": "自检使用模拟判定测试计分逻辑，未执行人耳评审或模型测评。",
+  "tests": {
+    "reference_pending": {
+      "program": 70.0,
+      "status": "PENDING_REVIEW",
+      "interval": [
+        70.0,
+        100.0
+      ],
+      "total": null
+    },
+    "reference_simulated": {
+      "program": 70.0,
+      "status": "SCORED",
+      "total": 100.0
+    },
+    "judge_missing": {
+      "program": 70.0,
+      "status": "EVAL_ERROR",
+      "total": null
+    },
+    "one_uncertain": {
+      "program": 70.0,
+      "status": "SCORED",
+      "total": 96.25
+    },
+    "blank_template": {
+      "program": 0.0,
+      "status": "SCORED",
+      "total": 0.0
+    },
+    "duplicate_key": {
+      "program": 0.0,
+      "status": "SCORED",
+      "total": 0.0
+    },
+    "zero_and_hedge": {
+      "program": 0.0,
+      "status": "SCORED",
+      "total": 0.0
+    },
+    "no_locations": {
+      "program": 0.0,
+      "status": "SCORED",
+      "total": 0.0
+    }
+  }
+}

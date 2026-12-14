@@ -1,0 +1,136 @@
+{
+  "deliverables": [
+    "report.md"
+  ],
+  "sections": {
+    "A": "定分谱起点",
+    "B": "拆出内声部",
+    "C": "复查长音下方",
+    "D": "给出接唱口令"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "听音",
+    "C": "文本",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "fields": {
+    "land_s": {
+      "meaning": "共击起点（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.075,
+      "points": 6,
+      "requires": []
+    },
+    "outer_low": {
+      "meaning": "按最高旋律音、低弦音排列的 MIDI 二元组",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 10,
+      "requires": [
+        "land_s"
+      ]
+    },
+    "inner": {
+      "meaning": "内声部五个 MIDI，按起音先后",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 15,
+      "requires": [
+        "land_s"
+      ]
+    },
+    "again_s": {
+      "meaning": "该型第二次起点（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.075,
+      "points": 5,
+      "requires": []
+    },
+    "hold_s": {
+      "meaning": "末次长音起点（秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.09,
+      "points": 4,
+      "requires": []
+    },
+    "hold_midi": {
+      "meaning": "末次长音上音",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "hold_s"
+      ]
+    },
+    "under_s": {
+      "meaning": "长音中完整五音型起点，升序秒数组",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.085,
+      "points": 8,
+      "requires": []
+    },
+    "voicing": {
+      "meaning": "排练方式",
+      "format": "string",
+      "options": [
+        "平行复制",
+        "独立分写"
+      ],
+      "full_tolerance": null,
+      "points": 4,
+      "requires": [
+        "inner",
+        "under_s"
+      ]
+    },
+    "handoff_s": {
+      "meaning": "按低弦末击、主唱、乐队回落排列，秒",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.115,
+      "points": 12,
+      "requires": []
+    },
+    "entry": {
+      "meaning": "主唱相对乐队",
+      "format": "string",
+      "options": [
+        "先入",
+        "同入",
+        "后入"
+      ],
+      "full_tolerance": null,
+      "points": 2,
+      "requires": [
+        "handoff_s"
+      ]
+    }
+  },
+  "review_requires": {
+    "A": [
+      "land_s"
+    ],
+    "B": [
+      "inner",
+      "again_s"
+    ],
+    "C": [
+      "hold_s",
+      "under_s"
+    ],
+    "D": [
+      "handoff_s"
+    ]
+  }
+}

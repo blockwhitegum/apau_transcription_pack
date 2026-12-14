@@ -1,0 +1,130 @@
+{
+  "deliverables": [
+    "report.md"
+  ],
+  "sections": {
+    "A": "排除开头假入口",
+    "B": "审经过音",
+    "C": "拆同音重拨",
+    "D": "核对小节线"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "文本",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "fields": {
+    "entries_s": {
+      "meaning": "第一处、再现段首音（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.16,
+      "points": 10,
+      "requires": []
+    },
+    "opening_pc": {
+      "meaning": "第一处最初四个长音的音级序列",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 8,
+      "requires": [
+        "entries_s"
+      ]
+    },
+    "passing_s": {
+      "meaning": "两次中间音起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.125,
+      "points": 8,
+      "requires": []
+    },
+    "passing_pc": {
+      "meaning": "按先后填三音的音级",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 9,
+      "requires": [
+        "passing_s"
+      ]
+    },
+    "pulses_s": {
+      "meaning": "整串全部起点，秒数组",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.105,
+      "points": 12,
+      "requires": []
+    },
+    "pulse_pc": {
+      "meaning": "共同音级",
+      "format": "number",
+      "options": null,
+      "full_tolerance": null,
+      "points": 5,
+      "requires": [
+        "pulses_s"
+      ]
+    },
+    "next_s": {
+      "meaning": "两次第七小节落拍（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.14,
+      "points": 8,
+      "requires": []
+    },
+    "beat4": {
+      "meaning": "两次依次选新起、延音或休止",
+      "format": "array",
+      "options": [
+        "新起",
+        "延音",
+        "休止"
+      ],
+      "full_tolerance": null,
+      "points": 5,
+      "requires": [
+        "next_s"
+      ]
+    },
+    "reuse": {
+      "meaning": "六小节处理",
+      "format": "string",
+      "options": [
+        "复用",
+        "重写"
+      ],
+      "full_tolerance": null,
+      "points": 5,
+      "requires": [
+        "opening_pc",
+        "passing_pc",
+        "pulses_s",
+        "beat4"
+      ]
+    }
+  },
+  "review_requires": {
+    "A": [
+      "entries_s"
+    ],
+    "B": [
+      "passing_s",
+      "passing_pc"
+    ],
+    "C": [
+      "pulses_s"
+    ],
+    "D": [
+      "next_s",
+      "beat4"
+    ]
+  }
+}
