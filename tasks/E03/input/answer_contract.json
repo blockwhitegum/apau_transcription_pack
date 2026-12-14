@@ -1,0 +1,41 @@
+{
+  "deliverables": [
+    "fixed.mid",
+    "report.md"
+  ],
+  "sections": {
+    "A": "停顿前后",
+    "B": "回落的半音",
+    "C": "辨认相似循环",
+    "D": "尾部换型"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "文本",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "tempo": 165,
+  "meter": "4/4",
+  "SMF": 1,
+  "PPQ": 480,
+  "channels": {
+    "Kick": 10,
+    "Bass": 2
+  },
+  "ticks": [
+    0,
+    7680,
+    19200,
+    38400,
+    48000
+  ],
+  "gate": 60,
+  "gate_tolerance": 8,
+  "onset_tolerance": 12,
+  "all_parts_nonempty": true,
+  "tempo_tolerance_bpm": 0.02
+}

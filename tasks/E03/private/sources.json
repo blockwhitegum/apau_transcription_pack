@@ -1,0 +1,140 @@
+{
+  "rpp": "CP663788_R02.rpp",
+  "sha256": "dd45f5dabb8e29989a206cc87be49dd0df2eca684a99b1d179ca9b42b6cad126",
+  "tracks": [
+    "A10R DRUMS",
+    "A02  BASS"
+  ],
+  "tempo_points": [
+    [
+      0.0,
+      120.0,
+      1,
+      262148
+    ],
+    [
+      2.0,
+      165.0,
+      1,
+      0
+    ],
+    [
+      13.636363636364,
+      165.0,
+      1,
+      0
+    ]
+  ],
+  "markers": [
+    [
+      2.0,
+      "Intro"
+    ],
+    [
+      13.636364,
+      "A"
+    ],
+    [
+      25.272727,
+      "B"
+    ],
+    [
+      48.545455,
+      "C"
+    ],
+    [
+      73.272727,
+      "D"
+    ],
+    [
+      96.545455,
+      "A1"
+    ],
+    [
+      108.181818,
+      "B1"
+    ],
+    [
+      131.454545,
+      "D1"
+    ],
+    [
+      154.727273,
+      "E"
+    ],
+    [
+      169.272727,
+      "F"
+    ],
+    [
+      182.363636,
+      "D2"
+    ],
+    [
+      211.454545,
+      "A2"
+    ]
+  ],
+  "assets": [
+    {
+      "file": "mix.wav",
+      "source": "2026-08__CP663788__[重复D07].mp3",
+      "orig": "CP663788.mp3",
+      "sha256": "5b8b389f023ce577450b69fb3d6500c2d47f8715896fec55b0320fece4cd7fa3",
+      "source_sr": 48000,
+      "sr": 48000,
+      "start_frame": 909200,
+      "frames": 1745455,
+      "first_s": 18.941666666666666,
+      "end_s": 55.3053125,
+      "peak_dbfs": -5.72,
+      "rms_dbfs": -20.098,
+      "output_sha256": "e02e1b732672ed1fae2996e4f0362d4115cf2825b3bc4a33a3723b99eded602a",
+      "rpp_ref": "CP663788.mp3",
+      "pos": 0.56787069762649,
+      "soffs": 0.0,
+      "rate": 1.0
+    },
+    {
+      "file": "drums.wav",
+      "source": "CP663788_drums.wav",
+      "orig": "CP663788_drums.wav",
+      "sha256": "fd5f73bc816934d4e541965e7264cb6d84751244be75ca1f3f6183bc58607562",
+      "source_sr": 44100,
+      "sr": 48000,
+      "start_frame": 909200,
+      "frames": 1745455,
+      "first_s": 18.941666666666666,
+      "end_s": 55.3053125,
+      "peak_dbfs": -6.484,
+      "rms_dbfs": -23.575,
+      "output_sha256": "19e8582a011d0e6cac34f25a6e69b7011eb7adca3493eb086eeadf5e69cdd160",
+      "rpp_ref": "CP663788_drums.wav",
+      "pos": 0.52298846428526,
+      "soffs": 0.0,
+      "rate": 1.0
+    },
+    {
+      "file": "bass.wav",
+      "source": "CP663788_bass.wav",
+      "orig": "CP663788_bass.wav",
+      "sha256": "58e4f78a955a603a1a0e269ea723bfd7e8f3302dd71d80703bbf0dc0c7d922b8",
+      "source_sr": 44100,
+      "sr": 48000,
+      "start_frame": 909200,
+      "frames": 1745455,
+      "first_s": 18.941666666666666,
+      "end_s": 55.3053125,
+      "peak_dbfs": -16.064,
+      "rms_dbfs": -28.31,
+      "output_sha256": "e9b9800b3b33bfc40b46c75f94484ab9e7b8dc6a0e7eba365d3daf093c2c7424",
+      "rpp_ref": "CP663788_bass.wav",
+      "pos": 0.51201667832123,
+      "soffs": 0.0,
+      "rate": 1.0
+    }
+  ],
+  "note": "原 RPP 的鼓与贝斯辅助片段比 MP3 早放约 45、56 ms。局部波形互相关的峰值接近零延迟，故三源按文件时钟同裁，MIDI 起点按实测统一后移 55 ms。原曲约 22.96、23.15 及 24.78 秒有鼓的低频瞬态。",
+  "version_checks": [],
+  "conversion": "以各导出采样率计首帧，左闭右开；统一乘 0.5。E03 辅助音先从 44100 Hz 多相重采样到 48000 Hz 再同裁，MIDI 事件另加 55 ms。"
+}
