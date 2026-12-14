@@ -22,17 +22,17 @@
     },
     "one_uncertain": {
       "program": 70.0,
-      "status": "SCORED",
-      "total": 96.25
+      "status": "ADJUDICATION",
+      "total": null
     },
     "draft_with_perfect_report": {
       "program": 0.0,
-      "status": "SCORED",
+      "status": "REWORK",
       "total": 0.0
     },
     "only_A_repaired": {
       "program": 17.5,
-      "status": "SCORED",
+      "status": "REWORK",
       "total": 25.0
     },
     "drop_other_voices": {

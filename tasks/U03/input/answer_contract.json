@@ -166,7 +166,11 @@
           55,
           74
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          24.35,
+          25.95
+        ]
       },
       "y": {
         "role": "慢段后半部低弦有调长音线，按大提琴声区记",
@@ -178,7 +182,11 @@
           43,
           65
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          20.6,
+          25.95
+        ]
       }
     },
     "B": {
@@ -192,7 +200,11 @@
           80,
           96
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          29.15,
+          33.26
+        ]
       },
       "y": {
         "role": "同处较低的第二弦乐线，过门先在中区，落稳时跳至高区，跟完两轮",
@@ -204,7 +216,11 @@
           55,
           80
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          29.15,
+          33.26
+        ]
       }
     },
     "C": {
@@ -218,7 +234,11 @@
           26,
           42
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          29.1,
+          29.88
+        ]
       },
       "y": {
         "role": "钢琴每次发音组的最低音，独立单击也写",
@@ -230,7 +250,11 @@
           43,
           63
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          29.1,
+          29.88
+        ]
       }
     },
     "D": {
@@ -244,7 +268,11 @@
           80,
           102
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          36.06,
+          36.84
+        ]
       },
       "y": {
         "role": "接回的主唱首句，按字头拆音",
@@ -256,21 +284,24 @@
           52,
           70
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          36.55,
+          37.3
+        ]
       }
     }
   },
   "scoring": {
     "field_weight_multiplier": 0.25,
     "duet_weight_multiplier": 0.75,
-    "review_min_each_line_F": 0.6,
-    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "pairing": "ordered adjacent triples; R=F1*coverage; H=min(Rx,Ry), halved for protected error",
     "unit": "[mix seconds, MIDI integer]",
     "count": [
       3,
       64
     ],
-    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "points_meaning": "0.25Q + 0.75W*H; field points are weights",
     "fields_by_section": {
       "A": [
         "v_s",
@@ -292,6 +323,31 @@
         "bars",
         "cue"
       ]
-    }
+    },
+    "review_min_each_line_R": 0.6,
+    "guard_multiplier": 0.5
+  },
+  "version": "6.2",
+  "review": {
+    "votes_per_section": 2,
+    "incomplete_total": null,
+    "rework_cap": 59,
+    "citation": "x@sec/pitch | y@sec/pitch",
+    "required_line_prefix": "对照：",
+    "body": "number and at least 12 Han characters; staff must assess meaning"
+  },
+  "decisions": {
+    "A": [],
+    "B": [
+      "run"
+    ],
+    "C": [
+      "bass"
+    ],
+    "D": [
+      "lead_beats",
+      "bars",
+      "cue"
+    ]
   }
 }

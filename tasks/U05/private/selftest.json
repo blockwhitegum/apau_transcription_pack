@@ -22,27 +22,27 @@
     },
     "one_uncertain": {
       "program": 70.0,
-      "status": "SCORED",
-      "total": 96.25
+      "status": "ADJUDICATION",
+      "total": null
     },
     "blank_template": {
       "program": 0.0,
-      "status": "SCORED",
-      "total": 0.0
+      "status": "INCOMPLETE",
+      "total": null
     },
     "duplicate_key": {
       "program": 0.0,
-      "status": "SCORED",
+      "status": "REWORK",
       "total": 0.0
     },
     "zero_and_hedge": {
       "program": 0.0,
-      "status": "SCORED",
+      "status": "REWORK",
       "total": 0.0
     },
     "no_locations": {
       "program": 0.0,
-      "status": "SCORED",
+      "status": "REWORK",
       "total": 0.0
     }
   }

@@ -145,7 +145,11 @@
           75,
           90
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          0.88,
+          1.99
+        ]
       },
       "y": {
         "role": "低弦上方三音短和弦的中音，连同反拍重击",
@@ -157,7 +161,11 @@
           60,
           72
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          0.88,
+          1.99
+        ]
       }
     },
     "B": {
@@ -171,7 +179,11 @@
           76,
           89
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          8.86,
+          11.12
+        ]
       },
       "y": {
         "role": "同处高弦的下方声部，注意同音重弓",
@@ -183,7 +195,11 @@
           68,
           82
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          8.86,
+          11.12
+        ]
       }
     },
     "C": {
@@ -197,7 +213,11 @@
           60,
           96
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          6.89,
+          8.6
+        ]
       },
       "y": {
         "role": "第二把琴在外声部长音前后的连接与短句；不跟较低的短和弦",
@@ -209,7 +229,11 @@
           70,
           84
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          4.84,
+          6.72
+        ]
       }
     },
     "D": {
@@ -223,7 +247,11 @@
           53,
           86
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          9.88,
+          11.08
+        ]
       },
       "y": {
         "role": "乐队回落后的低弦声部，按大提琴音区，不取电贝斯低八度",
@@ -235,21 +263,24 @@
           40,
           59
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          8.84,
+          11.15
+        ]
       }
     }
   },
   "scoring": {
     "field_weight_multiplier": 0.25,
     "duet_weight_multiplier": 0.75,
-    "review_min_each_line_F": 0.6,
-    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "pairing": "ordered adjacent triples; R=F1*coverage; H=min(Rx,Ry), halved for protected error",
     "unit": "[mix seconds, MIDI integer]",
     "count": [
       3,
       64
     ],
-    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "points_meaning": "0.25Q + 0.75W*H; field points are weights",
     "fields_by_section": {
       "A": [
         "land_s",
@@ -269,6 +300,27 @@
         "handoff_s",
         "entry"
       ]
-    }
+    },
+    "review_min_each_line_R": 0.6,
+    "guard_multiplier": 0.5
+  },
+  "version": "6.2",
+  "review": {
+    "votes_per_section": 2,
+    "incomplete_total": null,
+    "rework_cap": 59,
+    "citation": "x@sec/pitch | y@sec/pitch",
+    "required_line_prefix": "对照：",
+    "body": "number and at least 12 Han characters; staff must assess meaning"
+  },
+  "decisions": {
+    "A": [],
+    "B": [],
+    "C": [
+      "voicing"
+    ],
+    "D": [
+      "entry"
+    ]
   }
 }

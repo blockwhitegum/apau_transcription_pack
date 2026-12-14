@@ -84,7 +84,7 @@ class Scoring(unittest.TestCase):
         base = ROOT / "tasks" / tid
         module = scorer(base)
         rubric = read(base / "private/rubric.json")
-        reviews = {row["letter"]: ["TRUE", "TRUE"] if row["mode"] == "听音" else "TRUE"
+        reviews = {row["letter"]: ["TRUE", "TRUE"]
                    for row in rubric["rows"]}
         with tempfile.TemporaryDirectory() as tmp:
             submission = base / "private/reference"
@@ -93,7 +93,7 @@ class Scoring(unittest.TestCase):
             elif case == "judge_missing":
                 reviews = {}
             elif case == "one_uncertain":
-                key = next(k for k, value in reviews.items() if isinstance(value, list))
+                key = next(row["letter"] for row in rubric["rows"] if row["mode"] == "听音")
                 reviews[key] = ["TRUE", "UNKNOWN"]
             elif case != "reference_simulated":
                 submission = Path(tmp)

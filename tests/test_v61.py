@@ -1,4 +1,4 @@
-"""Acceptance of the 6.1 task contracts, not a substitute for independent blind evaluation."""
+"""Cross-version regression tests for the 6.2 task contracts, not a substitute for independent blind evaluation."""
 import csv
 import itertools
 import json
@@ -23,7 +23,7 @@ class Pilot(unittest.TestCase):
         before = read(ROOT / 'audit/v60.json')
         self.assertEqual(sum(v['maxima']['program'] > 30 for v in before.values()), 6)
         self.assertEqual(sum(v['maxima']['upper'] > 30 for v in before.values()), 7)
-        for file, count in [('v61', 900), ('transfer', 45)]:
+        for file, count in [('v61', 900), ('transfer', 45), ('v62', 900)]:
             results = read(ROOT / f'audit/{file}.json')
             self.assertEqual(set(results), set(IDS))
             self.assertEqual(sum(v['n'] for v in results.values()), count)
@@ -64,7 +64,7 @@ class Pilot(unittest.TestCase):
                                  [x['key'] for x in section['fields']])
                 for line, spec in section['duet'].items():
                     public = contract['duets'][letter][line]
-                    self.assertEqual(set(public), {'role', 'window', 'register', 'tolerance'})
+                    self.assertEqual(set(public), {'role', 'window', 'register', 'tolerance', 'guard'})
                     self.assertEqual(public, {k: spec[k] for k in public})
                     lo, hi = spec['window']
                     self.assertTrue(0 <= lo < hi <= r['duration'])
@@ -75,7 +75,7 @@ class Pilot(unittest.TestCase):
                         self.assertTrue(any(a[0] in labels and abs(float(a[1])-t) < .000502 and
                                             int(a[3]) == n for a in rows), (r['id'], letter, t, n))
                         total += 1
-        self.assertEqual(total, 339)
+        self.assertEqual(total, 351)
 
     def test_perfect_locations_without_second_line(self):
         for base, m, r in cases('U'):
@@ -87,7 +87,7 @@ class Pilot(unittest.TestCase):
             with tempfile.TemporaryDirectory() as tmp:
                 (Path(tmp) / 'report.md').write_text(prefix+'```json\n'+json.dumps(ans)+'\n```\n', encoding='utf8')
                 result = m.evaluate(tmp, None)
-                self.assertEqual((result['status'], result['total']), ('SCORED', 17.5))
+                self.assertEqual((result['status'], result['total']), ('REWORK', 17.5))
                 self.assertFalse(any(v['evidence_eligible'] for v in result['rows'].values()))
 
     def test_no_jumps_duplicates_or_out_of_window_events(self):
@@ -121,7 +121,7 @@ class Pilot(unittest.TestCase):
             self.assertEqual(read(base/'input/answer_contract.json')['scoring'], r['scoring'])
             first = r['rows'][0]
             anchor = first['anchors'][0]
-            other = next(e for e in r['gold'] if m.zone(e[1], r) == 0 and e not in first['anchors'])
+            other = next(e for e in r['gold'] if m.zone(e[1], r) == 0 and e not in first['essential'])
             for omit, ready, eligible in [([other], 2.5, True), ([anchor], 0, False),
                                           ([other, anchor], 0, False)]:
                 with tempfile.TemporaryDirectory() as tmp:

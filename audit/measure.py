@@ -51,9 +51,9 @@ def attacks(x,sr,lo=30,hi=120,start=0,end=1e9):
     print('rises',lo,hi,' '.join(f'{t/100-.04:.2f}:{int(z[t]*1000)}' for t in times if start<=t/100<end))
 
 
-def notes(p):
+def notes(p,filename='draft.mid'):
     out={}
-    for tr in mido.MidiFile(p/'draft.mid').tracks:
+    for tr in mido.MidiFile(p/filename).tracks:
         pts=[]; t=0
         for m in tr:
             t+=m.time

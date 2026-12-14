@@ -139,7 +139,11 @@
           49,
           64
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          25.35,
+          26.48
+        ]
       },
       "y": {
         "role": "与主唱同步的上方和声",
@@ -151,7 +155,11 @@
           56,
           72
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          25.35,
+          26.48
+        ]
       }
     },
     "B": {
@@ -165,7 +173,11 @@
           50,
           66
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          33.1,
+          35.3
+        ]
       },
       "y": {
         "role": "四音键盘和弦自下数第三音，最低音算第一音",
@@ -177,7 +189,11 @@
           56,
           69
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          33.1,
+          35.3
+        ]
       }
     },
     "C": {
@@ -191,7 +207,11 @@
           48,
           64
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          108.16,
+          108.96
+        ]
       },
       "y": {
         "role": "重拨至末小节的四音键盘和弦，自下数第二音，保留同音重新落键",
@@ -203,47 +223,58 @@
           48,
           66
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          106.58,
+          109.7
+        ]
       }
     },
     "D": {
       "x": {
-        "role": "第一遍末尾独立和声应答的最上音",
+        "role": "第一遍第 4–6 小节的贝斯，八度叠层只取 36–47 这一层，写全每次重拨",
         "window": [
-          38.8,
-          41.1
+          33.08,
+          41.34
         ],
         "register": [
-          60,
-          78
+          36,
+          47
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          33.08,
+          41.34
+        ]
       },
       "y": {
-        "role": "第一遍末尾至第七小节首拍，四音键盘和弦自下数第二音",
+        "role": "再现处相同小节的贝斯，按 x 的八度和规则记，不写下一段首音",
         "window": [
-          37.7,
-          41.6
+          104,
+          112.25
         ],
         "register": [
-          48,
-          66
+          36,
+          47
         ],
-        "tolerance": 0.08
+        "tolerance": 0.08,
+        "guard": [
+          104,
+          112.25
+        ]
       }
     }
   },
   "scoring": {
     "field_weight_multiplier": 0.25,
     "duet_weight_multiplier": 0.75,
-    "review_min_each_line_F": 0.6,
-    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "pairing": "ordered adjacent triples; R=F1*coverage; H=min(Rx,Ry), halved for protected error",
     "unit": "[mix seconds, MIDI integer]",
     "count": [
       3,
       64
     ],
-    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "points_meaning": "0.25Q + 0.75W*H; field points are weights",
     "fields_by_section": {
       "A": [
         "entries_s",
@@ -262,6 +293,30 @@
         "beat4",
         "reuse"
       ]
-    }
+    },
+    "review_min_each_line_R": 0.6,
+    "guard_multiplier": 0.5
+  },
+  "version": "6.2",
+  "review": {
+    "votes_per_section": 2,
+    "incomplete_total": null,
+    "rework_cap": 59,
+    "citation": "x@sec/pitch | y@sec/pitch",
+    "required_line_prefix": "对照：",
+    "body": "number and at least 12 Han characters; staff must assess meaning"
+  },
+  "decisions": {
+    "A": [],
+    "B": [
+      "passing_pc"
+    ],
+    "C": [
+      "pulse_pc"
+    ],
+    "D": [
+      "beat4",
+      "reuse"
+    ]
   }
 }

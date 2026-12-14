@@ -41,8 +41,64 @@
   "scoring": {
     "repair_max_per_section": 12.5,
     "ready_if_distance_zero": 5,
-    "ready_if_distance_one_and_both_anchors": 2.5,
+    "ready_if_one_noncritical": 2.5,
     "review_max_distance": 1,
-    "required_recovered_anchors": 2
-  }
+    "whole_beat_rest": 480,
+    "early_zone_ticks": 12
+  },
+  "version": "6.2",
+  "review": {
+    "votes_per_section": 2,
+    "incomplete_total": null,
+    "rework_cap": 59,
+    "citation": "Track@tick/pitch | Track@tick/pitch",
+    "required_line_prefix": "对照：",
+    "body": "number and at least 12 Han characters; staff must assess meaning"
+  },
+  "guard_windows": [
+    [
+      3360,
+      4320
+    ],
+    [
+      5280,
+      5760
+    ],
+    [
+      7680,
+      8160
+    ],
+    [
+      9600,
+      10560
+    ],
+    [
+      13920,
+      14400
+    ],
+    [
+      20640,
+      22560
+    ],
+    [
+      28320,
+      28800
+    ],
+    [
+      38400,
+      38880
+    ],
+    [
+      39840,
+      40320
+    ],
+    [
+      40800,
+      41760
+    ],
+    [
+      45120,
+      45600
+    ]
+  ]
 }

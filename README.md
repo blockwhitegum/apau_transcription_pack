@@ -1,20 +1,12 @@
-# APAU Transcription v6.1 · Listening and MIDI repair
+# APAU Transcription v6.2 · Listening and MIDI repair
 
-**English** · [简体中文](README.zh-CN.md)
+**English** · [中文说明与十道题目](README.zh-CN.md)
 
-[Examiner workbook](docs/APAU_扒谱任务书_v6.xlsx) · [Listening desk](听审工作台.html) · [Design and scoring](DESIGN_TRANSCRIPTION.md) · [Release status](dist/release_status.json) · [Rights and provenance](LICENSE_AND_CREDITS.md)
+[Workbook](docs/APAU_扒谱任务书_v6.xlsx) · [Worked comparisons](docs/专家反馈与判例.md) · [Listening desk](听审工作台.html) · [Scoring](DESIGN_TRANSCRIPTION.md) · [Test results](audit/README.md) · [Rights](LICENSE_AND_CREDITS.md)
 
-**Private evaluation pilot.** This repository contains candidate solutions. Give the respondent **only** the selected task’s `input/` directory within the authorized evaluation setting. Do not distribute the checkout, examiner archives, workbook or listening desk. No model training. Public redistribution rights have not been verified.
+**Public practice set, in Chinese.** The full repository contains candidate solutions. For a clean attempt use just one `tasks/<ID>/input/` directory. For review download the full checkout and open the HTML locally. The `private/` directory is a packaging boundary, not a privacy claim. Shared references and prior releases rule out a claim of unseen evaluation. Public access is not a redistribution or training license.
 
-**Blind evaluation:** An earlier public edition contains reusable reference scores and isolated E03 stems. Provide a fresh, offline environment with only the new input archive. Exclude prior participants and flag any potential exposure to older materials; such results do not establish performance on unseen examples.
-
-Ten independent tasks use 14 stereo, 24-bit WAV excerpts from ten transcribed projects. The main mixes total 534.504 seconds. All prompts and reports are in Chinese. Listening tasks ask for a rehearsal decision supported by timed observations and paired short transcriptions; editing tasks require correcting a flawed cue score without erasing valid attacks, rests or part exchanges.
-
-## The 30-point check
-
-In v6.0, numeric-only trials exceeded 30 automated points on six tasks. Allowing full credit for every eligible review raised that count to seven. In v6.1, the highest upper bound among **900 local development trials** (865 distinct submissions by file hash) is **26.86/100**. This is a regression result, **not** an independent model benchmark or a guarantee against arbitrary code.
-
-The U tasks now require two lines of timed pitches per section (40 lines, 339 onsets). The E tasks use five new drafts; repair progress and section readiness are scored separately. The E03 stems are reviewer-only. Only 12 of the 14 WAV files go into respondent packages. See the [test protocol and results](audit/README.md) and [source coverage](docs/工程利用率.md) in Chinese.
+Five listening assignments require paired lines and a rehearsal decision. Five repair assignments require an edited `fixed.mid` and evidence in `report.md`. The 6.2 checks distinguish timing tolerances from a change of voice, a spurious attack or a missed cue. Compare the [acceptable pickup](examples/E05/positive/) with the [wrong-track version](examples/E05/negative/). Every section needs two verifiable event references and two independent judgments. Missing evidence, review disputes and unusable deliveries are distinct outcomes.
 
 ## Tasks
 
@@ -33,32 +25,16 @@ The U tasks now require two lines of timed pitches per section (40 lines, 339 on
 
 ## Run locally
 
-Use Python 3.11 from the repository root. Scoring U tasks and packaging need only the standard library. Install the locked dependencies for E tasks and the complete test suite. The tools run offline after installation.
+Python 3.11. Validation checks 156 packaged files, including 14 WAVs, 10 MIDI files, the workbook and the desk. Each packaging command creates ten separate ZIP files with checksums. For one task add `--task U01`.
 
-```sh
+```powershell
 python -m pip install -r requirements.lock
-python -m apau_transcription verify
+python -B -m apau_transcription verify
 python -B -m unittest discover -s tests
-python tasks/E03/private/score.py tasks/E03/private/reference
+python -B -m apau_transcription pack --audience input
+python -B -m apau_transcription pack --audience evaluator
 ```
 
-The reference should return `program: 70`, `status: PENDING_REVIEW`, `interval: [70, 100]`, `total: null`. The remaining 30 points depend on four evidence checks. This is **not** a model result or human sign-off.
+## Evidence and limitations
 
-## Package and evaluate
-
-```sh
-python -m apau_transcription pack --audience input --task U05
-python -m apau_transcription pack --audience evaluator
-```
-
-Omit `--task` for one ZIP per task. `dist/input/` contains candidate-only archives. **`dist/evaluator/` includes answers.** Neither output directory is tracked. Each ZIP is verified against the [SHA-256 manifest](dist/manifest.json) and has its own checksum sidecar.
-
-1. Read `input/prompt.md` and `answer_contract.json`. U tasks require `report.md` with a JSON result block; E tasks require `report.md` and `fixed.mid`. Both require sections A–D.
-2. Put a submission in `work/E03/submission/` and run `python tasks/E03/private/score.py work/E03/submission`. Review only eligible evidence. Copy `private/reviews_template.json` to `work/E03/reviews.json`, record the decisions and rerun the command with `--reviews work/E03/reviews.json`.
-3. For reference review, open `听审工作台.html` **locally**, next to `tasks/`. The desk synthesizes optional timing cues, not an instrument render. Record decisions in a working copy of the workbook, not the tracked master.
-
-## Validation boundary
-
-94 automated checks passed: 80 scoring regressions, 5 release checks and 9 v6.1 acceptance checks. Both sets of ten archives were built and verified locally. The 14 WAV files and 5 reference MIDIs are unchanged. The workbook retains its original filename but contains v6.1. The repository excludes original DAW sessions, the full MP3 collection, workstation paths, internal links and unrelated source filenames.
-
-Human listening sign-off, native REAPER round-trip, real-browser playback and blind model runs are pending. Difficulty labels are provisional. See the [Chinese handoff guide](docs/工程交接.md) for the review workflow and failure cases.
+The [900 numeric proxies](audit/v62.json) peaked at 20.3869. Another [528 variants](audit/grid_hints.json) received privileged timing hints and peaked at 23.6310. The stress runs assume perfect explanations wherever the musical work qualifies; they do not depend on placeholders being rejected. This is not proof of a universal 30-point ceiling. [Boundary tests](audit/boundaries.json) use simulated votes only. Human listening sign-off, independent model trials, clearance and a native DAW round trip remain outstanding. See [release status](dist/release_status.json) and [review procedure](docs/工程交接.md).

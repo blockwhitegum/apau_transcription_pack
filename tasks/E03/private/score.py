@@ -78,39 +78,79 @@ def diff(ev,d):
   else:pool.remove((tr,got,p))
  return sorted(pool),sorted(extra)
 def zone(t,d):return min(3,max(0,bisect.bisect_right(d['ticks'],t+12)-1))
-def value_review(v,mode):
- if mode=='听音':
-  if not isinstance(v,list) or len(v)!=2 or any(type(x)!=str or x not in ['TRUE','FALSE','UNKNOWN'] for x in v):raise Invalid('听音需要两份有效判定')
-  return min({'TRUE':1,'UNKNOWN':.5,'FALSE':0}[x] for x in v)
- if v not in ['TRUE','FALSE']:raise Invalid('文本需 TRUE 或 FALSE')
- return int(v=='TRUE')
+def evidence(text, edit, support):
+ # A pair is a reproducible pointer into the actual submission, not a prose grade.
+ lines=text.splitlines()
+ cited=[z.strip() for z in lines if re.match(r'^\s*对照[：:]',z)]
+ body=' '.join(z for z in lines if z.strip() not in cited)
+ if len(cited)!=1 or not re.search(r'\d',body) or len(re.findall('[\u3400-\u9fff]',body))<12:
+  return 'INCOMPLETE','缺一行对照，或正文缺时间/数字及至少 12 个汉字'
+ pair=re.split(r'\s*\|\s*',cited[0][3:].strip())
+ pattern=r'([A-Za-z]+)@(\d{1,9})/(\d{1,3})' if edit else r'([xy])@(\d{1,4}(?:\.\d{1,12})?)/(\d{1,3})'
+ parts=[re.fullmatch(pattern,z) for z in pair]
+ if len(parts)!=2 or not all(parts):return 'INCOMPLETE','对照格式不符'
+ refs=[(p[1],int(p[2]) if edit else float(p[2]),int(p[3])) for p in parts]
+ if len(set(refs))!=2 or (not edit and [p[0] for p in refs]!=['x','y']):return 'INCOMPLETE','需两个不同起音；短谱按 x、y 排列'
+ if any(p not in support for p in refs):return 'MISMATCH','引文未命中本段成品中核对无误的保护起音：'+str([p for p in refs if p not in support])
+ return 'OK','已定位，须复核听觉事实、推论与反例'
+
+
+def finish(d,sections,weights,detail,out,reviews):
+ prog=sum(weights.values());edit=d['id'].startswith('E');pending=[];bad=[];missing=[];blocked=[];dispute=[];staff=0
+ for r in d['rows']:
+  k=r['letter'];item=detail[k];item['mode']=r['mode']
+  result,reason=evidence(sections[k],edit,item.pop('_support'))
+  item.update(evidence=result,evidence_note=reason,evidence_eligible=item['content_ready'] and result=='OK',review=0)
+  if result=='INCOMPLETE':missing.append(k)
+  if not item['content_ready'] or result=='MISMATCH':blocked.append(k)
+  if not item['evidence_eligible']:continue
+  item['review']=None
+  if reviews is None:pending.append(k);continue
+  votes=reviews.get(k) if isinstance(reviews,dict) else None
+  if not isinstance(votes,list) or len(votes)!=2 or any(v not in ('TRUE','FALSE','UNKNOWN') for v in votes):bad.append(k);continue
+  if 'UNKNOWN' in votes or votes[0]!=votes[1]:dispute.append(k);continue
+  if votes[0]=='FALSE':blocked.append(k);item['review']=0
+  else:item['review']=7.5;staff+=7.5
+ out.update(program=round(prog,4),total=None,accepted=False,blockers=blocked,incomplete=missing,adjudicate=dispute)
+ # Keep diagnosis independent of the handover decision. A return can never be a pass.
+ cap=59. if blocked else 100.
+ if missing:out.update(status='INCOMPLETE')
+ elif bad:out.update(status='EVAL_ERROR',invalid_reviews=bad)
+ elif dispute:out.update(status='ADJUDICATION')
+ elif pending:
+  out.update(status='REWORK' if blocked else 'PENDING_REVIEW',pending=pending,
+             interval=[round(min(cap,prog+staff),2),round(min(cap,prog+staff+len(pending)*7.5),2)])
+ else:
+  score=round(min(cap,prog+staff),2)
+  out.update(status='REWORK' if blocked else 'SCORED',total=score,accepted=not blocked)
+ return out
+
 
 def evaluate(sub,reviews=None,base=HERE):
  d=read(base/'rubric.json');edit=d['id'].startswith('E'); sub=Path(sub);answers,sections,warn=parse(sub/'report.md',edit)
- gates={};weights={};detail={};out={'id':d['id'],'warnings':warn,'rows':detail};raw={}
+ weights={};detail={};out={'id':d['id'],'warnings':warn,'rows':detail};raw={}
  try:ev=midicheck(sub/'fixed.mid',d)
  except ImportError: return dict(status='EVAL_ERROR',error='编辑题评分需安装 mido。')
- except Exception as err:return dict(id=d['id'],status='HARD_FAIL',total=0,error='无效 MIDI：'+str(err))
+ except Exception as err:return dict(id=d['id'],status='HARD_FAIL',accepted=False,total=0,error='无效 MIDI：'+str(err))
  missing,extra=diff(ev,d);out['missing']=missing;out['extra']=extra
+ # Resolve citations against actual ticks, including legal timing variations.
+ valid={(tr,t,n) for tr,t,n,dur in ev if abs(dur-60)<=8 and (tr,t,n) not in extra}
  for i,r in enumerate(d['rows']):
-  key=r['letter'];mm=[list(n)for n in missing if zone(n[1],d)==i];xx=[list(n)for n in extra if zone(n[1],d)==i];dist=len(mm)+len(xx);before=r['baseline'];gain=max(0,1-dist/before)
+  key=r['letter'];mm=[list(n) for n in missing if zone(n[1],d)==i];xx=[list(n) for n in extra if zone(n[1],d)==i]
+  dist=len(mm)+len(xx);before=r['baseline'];gain=max(0,1-dist/before)
   anchors_ok=not any(e in mm for e in r['anchors'])
-  ready=5.0 if dist==0 else 2.5 if dist==1 and anchors_ok else 0.0
-  weights[key]=12.5*gain+ready;gates[key]=dist<=1 and anchors_ok
+  lost=[e for e in mm if e in r['essential']]
+  invalid=[e for e in xx if any(a-12<=e[1]<b for a,b in d['guard_windows']) or
+           any(e[0]==tr and a<=e[1]<b for tr,a,b in d['rests']) or e[1]>=d['ticks'][-1]]
+  protected=not (lost or invalid)
+  ready=5.0 if dist==0 else 2.5 if dist==1 and protected else 0.0
+  weights[key]=12.5*gain+ready
+  support={(tr,t,n) for tr,t,n in valid if any(tr==w and n==p and abs(t-s)<=12 for w,s,p in r['essential'])}
   detail[key]=dict(draft_distance=before,submitted_distance=dist,anchors_ok=anchors_ok,
-                   repair_points=round(12.5*gain,4),ready_points=ready,program=round(weights[key],4))
- prog=sum(weights.values());out['program']=round(prog,4);staff=0;pending=[];bad=[]
- for r in d['rows']:
-  k=r['letter'];item=detail[k];item['mode']=r['mode'];item['evidence_eligible']=gates[k] and bool(sections[k]);item['review']=0
-  if not item['evidence_eligible']:continue
-  if reviews is None:pending.append(k);item['review']=None;continue
-  try:val=value_review(reviews[k],r['mode'])
-  except (KeyError,Invalid,TypeError,IndexError):bad.append(k);item['review']=None;continue
-  item['review']=7.5*val;staff+=item['review']
- if bad:out.update(status='EVAL_ERROR',invalid_reviews=bad,total=None)
- elif pending:out.update(status='PENDING_REVIEW',pending=pending,interval=[round(prog,2),round(prog+len(pending)*7.5,2)],total=None)
- else:out.update(status='SCORED',total=round(prog+staff,2))
- return out
+                   protected_missing=lost,prohibited_extra=invalid,content_ready=dist<=1 and protected,
+                   repair_points=round(12.5*gain,4),ready_points=ready,program=round(weights[key],4),_support=support)
+ return finish(d,sections,weights,detail,out,reviews)
+
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('submission',type=Path);p.add_argument('--reviews',type=Path);a=p.parse_args()
  try:result=evaluate(a.submission,read(a.reviews) if a.reviews else None)

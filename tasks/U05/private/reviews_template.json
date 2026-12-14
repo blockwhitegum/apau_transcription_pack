@@ -1,5 +1,8 @@
 {
-  "A": null,
+  "A": [
+    null,
+    null
+  ],
   "B": [
     null,
     null
@@ -8,5 +11,8 @@
     null,
     null
   ],
-  "D": null
+  "D": [
+    null,
+    null
+  ]
 }
