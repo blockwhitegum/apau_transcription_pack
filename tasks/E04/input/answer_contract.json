@@ -1,0 +1,41 @@
+{
+  "deliverables": [
+    "fixed.mid",
+    "report.md"
+  ],
+  "sections": {
+    "A": "领句短字",
+    "B": "首字在拍前",
+    "C": "比较两轮旋律",
+    "D": "齐发与撤麦"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "文本",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "tempo": 82,
+  "meter": "4/4",
+  "SMF": 1,
+  "PPQ": 480,
+  "channels": {
+    "A": 1,
+    "B": 2
+  },
+  "ticks": [
+    0,
+    3840,
+    7680,
+    11520,
+    19200
+  ],
+  "gate": 60,
+  "gate_tolerance": 8,
+  "onset_tolerance": 12,
+  "all_parts_nonempty": true,
+  "tempo_tolerance_bpm": 0.02
+}

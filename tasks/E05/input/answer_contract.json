@@ -1,0 +1,42 @@
+{
+  "deliverables": [
+    "fixed.mid",
+    "report.md"
+  ],
+  "sections": {
+    "A": "先收唱尾",
+    "B": "交棒给吉他",
+    "C": "保留真正重拨",
+    "D": "把返唱放回正确拍"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "听音",
+    "C": "文本",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "tempo": 72,
+  "meter": "4/4",
+  "SMF": 1,
+  "PPQ": 480,
+  "channels": {
+    "Voice": 1,
+    "Gtr": 2,
+    "Bass": 3
+  },
+  "ticks": [
+    0,
+    3840,
+    7680,
+    11520,
+    15360
+  ],
+  "gate": 60,
+  "gate_tolerance": 8,
+  "onset_tolerance": 12,
+  "all_parts_nonempty": true,
+  "tempo_tolerance_bpm": 0.02
+}
