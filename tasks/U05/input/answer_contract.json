@@ -1,0 +1,168 @@
+{
+  "deliverables": [
+    "report.md"
+  ],
+  "sections": {
+    "A": "三点校时",
+    "B": "抄前段的句尾",
+    "C": "在后段找同一位置",
+    "D": "回交剪辑方案"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "文本",
+    "B": "听音",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "fields": {
+    "lag_ms": {
+      "meaning": "三窗时间差，按早中晚，毫秒",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 2,
+      "points": 9,
+      "requires": []
+    },
+    "spread_ms": {
+      "meaning": "最大值减最小值（毫秒）",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.75,
+      "points": 2,
+      "requires": [
+        "lag_ms"
+      ]
+    },
+    "sync": {
+      "meaning": "伴奏动作",
+      "format": "string",
+      "options": [
+        "左移",
+        "右移",
+        "变速"
+      ],
+      "full_tolerance": null,
+      "points": 3,
+      "requires": [
+        "spread_ms"
+      ]
+    },
+    "front_s": {
+      "meaning": "先后两组的首字（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.115,
+      "points": 6,
+      "requires": []
+    },
+    "tag_s": {
+      "meaning": "填充三音各自起点（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.103,
+      "points": 6,
+      "requires": []
+    },
+    "tag": {
+      "meaning": "三音的 MIDI 序列",
+      "format": "array",
+      "options": null,
+      "full_tolerance": null,
+      "points": 6,
+      "requires": [
+        "tag_s"
+      ]
+    },
+    "back_s": {
+      "meaning": "后段两组的开头（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.115,
+      "points": 6,
+      "requires": []
+    },
+    "reply_s": {
+      "meaning": "低音答句短、长两次攻击（秒）",
+      "format": "array",
+      "options": null,
+      "full_tolerance": 0.095,
+      "points": 8,
+      "requires": []
+    },
+    "slot": {
+      "meaning": "主唱填充状态",
+      "format": "string",
+      "options": [
+        "原样",
+        "移调",
+        "空出"
+      ],
+      "full_tolerance": null,
+      "points": 6,
+      "requires": [
+        "back_s",
+        "reply_s"
+      ]
+    },
+    "project_s": {
+      "meaning": "假设复制时的目标 mix 秒",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.13,
+      "points": 7,
+      "requires": [
+        "front_s",
+        "tag_s",
+        "back_s"
+      ]
+    },
+    "bed_s": {
+      "meaning": "对应原 bed 秒",
+      "format": "number",
+      "options": null,
+      "full_tolerance": 0.13,
+      "points": 6,
+      "requires": [
+        "project_s",
+        "lag_ms"
+      ]
+    },
+    "retake": {
+      "meaning": "导唱编辑",
+      "format": "string",
+      "options": [
+        "补写三音",
+        "保留空位",
+        "整段变速"
+      ],
+      "full_tolerance": null,
+      "points": 5,
+      "requires": [
+        "slot",
+        "project_s",
+        "sync"
+      ]
+    }
+  },
+  "review_requires": {
+    "A": [
+      "lag_ms",
+      "sync"
+    ],
+    "B": [
+      "front_s",
+      "tag_s"
+    ],
+    "C": [
+      "back_s",
+      "reply_s"
+    ],
+    "D": [
+      "project_s",
+      "retake"
+    ]
+  }
+}
