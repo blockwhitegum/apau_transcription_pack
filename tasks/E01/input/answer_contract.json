@@ -1,0 +1,42 @@
+{
+  "deliverables": [
+    "fixed.mid",
+    "report.md"
+  ],
+  "sections": {
+    "A": "第一轮和弦",
+    "B": "延后应答",
+    "C": "主唱跨格",
+    "D": "再现差异"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "文本",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "tempo": 65,
+  "meter": "4/4",
+  "SMF": 1,
+  "PPQ": 480,
+  "channels": {
+    "Mallet": 1,
+    "Echo": 2,
+    "Lead": 3
+  },
+  "ticks": [
+    0,
+    3840,
+    7680,
+    11520,
+    15360
+  ],
+  "gate": 60,
+  "gate_tolerance": 8,
+  "onset_tolerance": 12,
+  "all_parts_nonempty": true,
+  "tempo_tolerance_bpm": 0.02
+}

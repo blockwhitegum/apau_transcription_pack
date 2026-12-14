@@ -1,0 +1,41 @@
+{
+  "deliverables": [
+    "fixed.mid",
+    "report.md"
+  ],
+  "sections": {
+    "A": "短句换把",
+    "B": "拉音与重拨",
+    "C": "高低换区",
+    "D": "末组齐奏"
+  },
+  "evidence_per_section": 7.5,
+  "review_mode": {
+    "A": "听音",
+    "B": "文本",
+    "C": "听音",
+    "D": "文本"
+  },
+  "time_origin": "first WAV frame",
+  "max_bytes_per_file": 1048576,
+  "tempo": 162,
+  "meter": "4/4",
+  "SMF": 1,
+  "PPQ": 480,
+  "channels": {
+    "Gtr": 1,
+    "Voice": 2
+  },
+  "ticks": [
+    0,
+    9600,
+    21120,
+    26880,
+    34560
+  ],
+  "gate": 60,
+  "gate_tolerance": 8,
+  "onset_tolerance": 12,
+  "all_parts_nonempty": true,
+  "tempo_tolerance_bpm": 0.02
+}
