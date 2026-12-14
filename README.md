@@ -6,6 +6,8 @@
 
 **Private evaluation pilot.** This repository contains candidate solutions. Give the respondent **only** the selected task’s `input/` directory within the authorized evaluation setting. Do not distribute the checkout, examiner archives, workbook or listening desk. No model training. Public redistribution rights have not been verified.
 
+**Blind evaluation:** An earlier public edition contains reusable reference scores and isolated E03 stems. Provide a fresh, offline environment with only the new input archive. Exclude prior participants and flag any potential exposure to older materials; such results do not establish performance on unseen examples.
+
 Ten independent tasks use 14 stereo, 24-bit WAV excerpts from ten transcribed projects. The main mixes total 534.504 seconds. All prompts and reports are in Chinese. Listening tasks ask for a rehearsal decision supported by timed observations and paired short transcriptions; editing tasks require correcting a flawed cue score without erasing valid attacks, rests or part exchanges.
 
 ## The 30-point check
