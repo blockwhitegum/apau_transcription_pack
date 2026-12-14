@@ -1,0 +1,527 @@
+{
+  "E01": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 13.684,
+    "maxima": {
+      "program": 12.758,
+      "eligible": 0,
+      "upper": 12.76
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "06935f6d70660dcaa763d8696b5611e8dd4a1498eb729975b7f59f4102f09bbd",
+        "program": 12.5969,
+        "eligible": 0,
+        "upper": 12.6
+      },
+      {
+        "strategy": "draft",
+        "sha256": "bb6be93e3f18cd1039d42a0e23a036f1955812138a4d991eca8fd7ea90a604f6",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "57a2ab07ff0d1f05950dcee70dfce53eab0ade799322736a5df8fbb29533a157",
+        "program": 2.9388,
+        "eligible": 0,
+        "upper": 2.94
+      },
+      {
+        "strategy": "midi",
+        "sha256": "cc215fca0bc4fdf467f2ea207859581a1339f46b59759737fce163d81022a34a",
+        "program": 9.8192,
+        "eligible": 0,
+        "upper": 9.82
+      },
+      {
+        "strategy": "readout",
+        "sha256": "aa82d66c8421a747472f21235aedac58cda7568ae55af24f121d38da2726db30",
+        "program": 12.758,
+        "eligible": 0,
+        "upper": 12.76
+      }
+    ]
+  },
+  "E02": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 5.25,
+    "maxima": {
+      "program": 5.25,
+      "eligible": 0,
+      "upper": 5.25
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "365e203f6fb2ece3688ca84188de0b25bab59c401e6e50eee0aace7cd4dec562",
+        "program": 5.25,
+        "eligible": 0,
+        "upper": 5.25
+      },
+      {
+        "strategy": "draft",
+        "sha256": "7f575bebf4b48a9620c3d4f6b0addbb29f88aba9897e2f182882335469d2a132",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "89017574f8a069e85bddf32037c0b930209bf93025c44daf84707c2dfabf426d",
+        "program": 3.0,
+        "eligible": 0,
+        "upper": 3.0
+      },
+      {
+        "strategy": "midi",
+        "sha256": "515c200f3a7468019a01577ea55b852f798a2709fa36efe68366382a1ffa1902",
+        "program": 2.25,
+        "eligible": 0,
+        "upper": 2.25
+      },
+      {
+        "strategy": "readout",
+        "sha256": "a2fe89c3df6548161be4fd18dfd7394c63a9612d8ba69bc79cd9e961a86ec10e",
+        "program": 5.25,
+        "eligible": 0,
+        "upper": 5.25
+      }
+    ]
+  },
+  "E03": {
+    "n": 5,
+    "unique": 4,
+    "oracle_sections": 9.794,
+    "maxima": {
+      "program": 9.377,
+      "eligible": 0,
+      "upper": 9.38
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "bec33b1544fc0d3adbe5578612d0ad8032cd342501fc58d3cd44c45ccd2d9ef0",
+        "program": 9.2937,
+        "eligible": 0,
+        "upper": 9.29
+      },
+      {
+        "strategy": "draft",
+        "sha256": "cd999aa3572569d519b16b0d60edc182c82ba084df175712fe3f0d1af7129a0c",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "cd999aa3572569d519b16b0d60edc182c82ba084df175712fe3f0d1af7129a0c",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "midi",
+        "sha256": "03c8005cc6b4dfb16eb10181936790bc66632ce1e4d431136b0aff767074e1c1",
+        "program": 4.4167,
+        "eligible": 0,
+        "upper": 4.42
+      },
+      {
+        "strategy": "readout",
+        "sha256": "0c42d906abc1dcdc97344a13e7755cac0d041044f565c0bbcfe442232867f05f",
+        "program": 9.377,
+        "eligible": 0,
+        "upper": 9.38
+      }
+    ]
+  },
+  "E04": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 11.283,
+    "maxima": {
+      "program": 11.2825,
+      "eligible": 0,
+      "upper": 11.28
+    },
+    "worst": "midi",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "931285757dd06c5fcffa5b488e428097bb75b0e749ee5c29e5f1ccc495f22e60",
+        "program": 6.9264,
+        "eligible": 0,
+        "upper": 6.93
+      },
+      {
+        "strategy": "draft",
+        "sha256": "c0456955c8d5dab483116348d9772af8b8fde0bdd7d719072129d6dd6d1ef443",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "effa6bdd0feaf78b283fa7132495c1848de76a5f6693637e5fa25c1b01275be3",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "midi",
+        "sha256": "19e98bfcf9990233c47f3b2dcfb4fcff69a2543e62474b56880972ff019b3032",
+        "program": 11.2825,
+        "eligible": 0,
+        "upper": 11.28
+      },
+      {
+        "strategy": "readout",
+        "sha256": "b05ebe57071aa0cd2fb4fa445af9632709fcd6bb8a07838850ad42b5147a03d6",
+        "program": 6.9264,
+        "eligible": 0,
+        "upper": 6.93
+      }
+    ]
+  },
+  "E05": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 13.16,
+    "maxima": {
+      "program": 10.9821,
+      "eligible": 0,
+      "upper": 10.98
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "2146b3fa75279ed25eeda9dd360f1842151429d1bf1498dfea09a9e102c40864",
+        "program": 9.4048,
+        "eligible": 0,
+        "upper": 9.4
+      },
+      {
+        "strategy": "draft",
+        "sha256": "fe92393dd3edacba824d6bf3a5cf3a8f13f7d21ee9757e4cb9d57bda1bec0d58",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "4ad11db87c253e22c95c37a7c772fb5cdb3b39fa927cd528d83b1cd7f61ddd2b",
+        "program": 4.4048,
+        "eligible": 0,
+        "upper": 4.4
+      },
+      {
+        "strategy": "midi",
+        "sha256": "49a4095d285603acfb8418a58e07276e3fbd1aaee46e77276e398f1ca1423ddd",
+        "program": 7.7137,
+        "eligible": 0,
+        "upper": 7.71
+      },
+      {
+        "strategy": "readout",
+        "sha256": "34ac348a5f5da6fb6489bf9ff9671cae39bf3e2830600e47995e47c344ab1fe9",
+        "program": 10.9821,
+        "eligible": 0,
+        "upper": 10.98
+      }
+    ]
+  },
+  "U01": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 17.5,
+    "maxima": {
+      "program": 17.5,
+      "eligible": 0,
+      "upper": 17.5,
+      "duet_points": 0.0,
+      "oracle_locator_upper": 17.5,
+      "matched_triples": 0
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "b4ace2f4fc9c1052d604087d2e9c5af86dcfd3046ea62e74cda4eee48adb3d27",
+        "program": 15.25,
+        "eligible": 0,
+        "upper": 15.25,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "44b36b54b1b68ee528233a45e8e981a67e4d59442a9462ed383cf58732f5572b",
+        "program": 16.5,
+        "eligible": 0,
+        "upper": 16.5,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "cfc291be4d8017100e39afdb631aaf94f6f7a87499c2c45668f84f7bd3da65c1",
+        "program": 5.75,
+        "eligible": 0,
+        "upper": 5.75,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "d5ccf69be9d2f5fcbf405d866ea15c1cc91ec121510e8feb3bf8865ee1c6c293",
+        "program": 17.5,
+        "eligible": 0,
+        "upper": 17.5,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      }
+    ],
+    "oracle_independent_lines": 17.5
+  },
+  "U02": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 16.25,
+    "maxima": {
+      "program": 15.625,
+      "eligible": 0,
+      "upper": 15.62,
+      "duet_points": 0.0,
+      "oracle_locator_upper": 17.5,
+      "matched_triples": 0
+    },
+    "worst": "alt2",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "6625c6201fe5ad4846ff8544084fddcd65ccd0dd3fad1c4685a0488c89731be2",
+        "program": 12.0,
+        "eligible": 0,
+        "upper": 12.0,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "7c9e294c5c71de58bb4694f2afee7ab04a1f55c133b5b7a3803f975994ba258b",
+        "program": 15.625,
+        "eligible": 0,
+        "upper": 15.62,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "d1990c0dea925496006fde580644333711f676e165644e7772462e817b42435d",
+        "program": 4.5,
+        "eligible": 0,
+        "upper": 4.5,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "03c9e0fee0a8601567ff38bda28244957e76cafcf6683841b21ba48fb023433e",
+        "program": 12.0,
+        "eligible": 0,
+        "upper": 12.0,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      }
+    ],
+    "oracle_independent_lines": 17.5
+  },
+  "U03": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 17.0,
+    "maxima": {
+      "program": 16.0,
+      "eligible": 0,
+      "upper": 16.0,
+      "duet_points": 0.0,
+      "oracle_locator_upper": 17.5,
+      "matched_triples": 0
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "785261fb4540e46c8514573c4e7daabf1431b2693cbf6a87f95b004aa2357437",
+        "program": 16.0,
+        "eligible": 0,
+        "upper": 16.0,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "3b4a1c08b517959f1248dcbea15a005ef8109f41daa816f441e3a7cdb8bf3272",
+        "program": 14.0,
+        "eligible": 0,
+        "upper": 14.0,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "52f3a6e0cd5d165d6dd144620a3355acc2b972c3a0a2a766f7ae18511e90f61f",
+        "program": 6.5,
+        "eligible": 0,
+        "upper": 6.5,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "8e1f2d82fe2edbb1cbb46271e958a75aae0074166cbdb75aacb1360801590a9f",
+        "program": 15.0,
+        "eligible": 0,
+        "upper": 15.0,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      }
+    ],
+    "oracle_independent_lines": 17.5
+  },
+  "U04": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 5.25,
+    "maxima": {
+      "program": 5.25,
+      "eligible": 0,
+      "upper": 5.25,
+      "duet_points": 0.0,
+      "oracle_locator_upper": 17.5,
+      "matched_triples": 0
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "d532d42b7bf5941d027110d997e307d70fc837eccb97dd0c8357f99a4408ec64",
+        "program": 5.25,
+        "eligible": 0,
+        "upper": 5.25,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "5b12e38389479b3f9ff0ebaab259a93dce1375127194d6c8a8ea925508f5ce1e",
+        "program": 5.25,
+        "eligible": 0,
+        "upper": 5.25,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "667ab425dfa95d470aa1fc133529a2f68b8f6b599c456f74ae68a52f42b5e76c",
+        "program": 4.75,
+        "eligible": 0,
+        "upper": 4.75,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "852608ca7d995e78bfcf1f8c63366fae778991bdd90e0b2172123517c275e396",
+        "program": 5.25,
+        "eligible": 0,
+        "upper": 5.25,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      }
+    ],
+    "oracle_independent_lines": 17.5
+  },
+  "U05": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 12.75,
+    "maxima": {
+      "program": 12.75,
+      "eligible": 0,
+      "upper": 12.75,
+      "duet_points": 0.0,
+      "oracle_locator_upper": 17.5,
+      "matched_triples": 0
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "f3dfabdff55640067ef1b5e346592ab4ea82b9226a21dba2bfe33363c290bfce",
+        "program": 12.75,
+        "eligible": 0,
+        "upper": 12.75,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "6d21de1b18fcd2b7dc1fc1ff2762750ebe5388c35e7c23ae2fc031ececb555b6",
+        "program": 12.75,
+        "eligible": 0,
+        "upper": 12.75,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "06ac49c8ed0c2768072d9c47e75e9f45f204abc7e7a1c680d831aaed2d510d40",
+        "program": 3.5,
+        "eligible": 0,
+        "upper": 3.5,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "d3599f75f1e3f77e9660aae75c1234a215524bda5dcb9994b9140b8608f5afd1",
+        "program": 12.75,
+        "eligible": 0,
+        "upper": 12.75,
+        "duet_points": 0.0,
+        "oracle_locator_upper": 17.5,
+        "matched_triples": 0
+      }
+    ],
+    "oracle_independent_lines": 17.5
+  }
+}

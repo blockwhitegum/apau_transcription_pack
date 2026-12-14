@@ -7,7 +7,11 @@
     "A11-SN",
     "B01-BASS",
     "B03-FLUTE",
-    "A05-CONTRABASS"
+    "A05-CONTRABASS",
+    "A04-CELLO",
+    "A02-VIOLINS 2",
+    "B02-A.PIANO",
+    "A13-GLOCK"
   ],
   "tempo_points": [
     [

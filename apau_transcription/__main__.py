@@ -30,10 +30,10 @@ def members(tid, audience):
     public = {"prompt.md", "answer_contract.json", "report_template.md", "mix.wav"}
     if tid in ("U05", "E02"):
         public.add("bed.wav")
-    if tid == "E03":
-        public.update(["bass.wav", "drums.wav"])
     private = {"reference/report.md", "reviews_template.json", "rubric.json", "score.py",
                "selftest.json", "sources.json", "source_notes.csv", "复核记录.csv", "验收.md"}
+    if tid == "E03":
+        private.update(["bass.wav", "drums.wav"])
     if tid.startswith("E"):
         public.update(["check_midi.py", "draft.mid"])
         private.update(["changes.csv", "reference/fixed.mid"])
@@ -56,13 +56,16 @@ def verify():
         base = ROOT / "tasks" / t
         info = read(base / "private" / "sources.json")
         rubric = read(base / "private" / "rubric.json")
-        audio = {n for n in members(t, "input") if n.endswith(".wav")}
+        audio = {n for n in members(t, "evaluator") if n.endswith(".wav")}
         if rubric["id"] != t or rubric["sources"] != info["assets"]:
             raise ValueError(f"Source mismatch: {t}")
-        if {"input/" + item["file"] for item in info["assets"]} != audio:
+        def asset_path(item):
+            prefix = "private/" if item["file"] in rubric.get("review_only", []) else "input/"
+            return prefix + item["file"]
+        if {asset_path(item) for item in info["assets"]} != audio:
             raise ValueError(f"Audio list mismatch: {t}")
         for item in info["assets"]:
-            rel = f"tasks/{t}/input/{item['file']}"
+            rel = f"tasks/{t}/{asset_path(item)}"
             with wave.open(str(ROOT / rel), "rb") as wav:
                 fmt = (wav.getnchannels(), wav.getsampwidth(), wav.getframerate(), wav.getnframes())
             if fmt != (2, 3, item["sr"], item["frames"]) or hashes[rel] != item["output_sha256"]:

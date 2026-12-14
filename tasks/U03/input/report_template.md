@@ -29,6 +29,24 @@
   "lead_beats": null,
   "return_s": null,
   "bars": null,
-  "cue": null
+  "cue": null,
+  "duets": {
+    "A": {
+      "x": [],
+      "y": []
+    },
+    "B": {
+      "x": [],
+      "y": []
+    },
+    "C": {
+      "x": [],
+      "y": []
+    },
+    "D": {
+      "x": [],
+      "y": []
+    }
+  }
 }
 ```

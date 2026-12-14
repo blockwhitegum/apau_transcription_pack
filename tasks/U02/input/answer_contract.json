@@ -126,5 +126,142 @@
       "next_s",
       "beat4"
     ]
+  },
+  "duets": {
+    "A": {
+      "x": {
+        "role": "第一次入口附近的主唱字头",
+        "window": [
+          25.35,
+          29.7
+        ],
+        "register": [
+          49,
+          64
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "与主唱同步的上方和声",
+        "window": [
+          25.35,
+          29.7
+        ],
+        "register": [
+          56,
+          72
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "B": {
+      "x": {
+        "role": "第一次经过前后的主唱字头",
+        "window": [
+          31.6,
+          35.3
+        ],
+        "register": [
+          50,
+          66
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "四音键盘和弦自下数第三音，最低音算第一音",
+        "window": [
+          31.6,
+          35.3
+        ],
+        "register": [
+          56,
+          69
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "C": {
+      "x": {
+        "role": "再现中重拨上方的主唱收尾",
+        "window": [
+          107.8,
+          109.8
+        ],
+        "register": [
+          48,
+          64
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "重拨至末小节的四音键盘和弦，自下数第二音，保留同音重新落键",
+        "window": [
+          106.58,
+          111.4
+        ],
+        "register": [
+          48,
+          66
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "D": {
+      "x": {
+        "role": "第一遍末尾独立和声应答的最上音",
+        "window": [
+          38.8,
+          41.1
+        ],
+        "register": [
+          60,
+          78
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "第一遍末尾至第七小节首拍，四音键盘和弦自下数第二音",
+        "window": [
+          37.7,
+          41.6
+        ],
+        "register": [
+          48,
+          66
+        ],
+        "tolerance": 0.08
+      }
+    }
+  },
+  "scoring": {
+    "field_weight_multiplier": 0.25,
+    "duet_weight_multiplier": 0.75,
+    "review_min_each_line_F": 0.6,
+    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "unit": "[mix seconds, MIDI integer]",
+    "count": [
+      3,
+      64
+    ],
+    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "fields_by_section": {
+      "A": [
+        "entries_s",
+        "opening_pc"
+      ],
+      "B": [
+        "passing_s",
+        "passing_pc"
+      ],
+      "C": [
+        "pulses_s",
+        "pulse_pc"
+      ],
+      "D": [
+        "next_s",
+        "beat4",
+        "reuse"
+      ]
+    }
   }
 }

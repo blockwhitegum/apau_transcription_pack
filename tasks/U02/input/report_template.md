@@ -26,6 +26,24 @@
   "pulse_pc": null,
   "next_s": null,
   "beat4": null,
-  "reuse": null
+  "reuse": null,
+  "duets": {
+    "A": {
+      "x": [],
+      "y": []
+    },
+    "B": {
+      "x": [],
+      "y": []
+    },
+    "C": {
+      "x": [],
+      "y": []
+    },
+    "D": {
+      "x": [],
+      "y": []
+    }
+  }
 }
 ```

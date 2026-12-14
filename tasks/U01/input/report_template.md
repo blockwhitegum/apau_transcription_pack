@@ -27,6 +27,24 @@
   "under_s": null,
   "voicing": null,
   "handoff_s": null,
-  "entry": null
+  "entry": null,
+  "duets": {
+    "A": {
+      "x": [],
+      "y": []
+    },
+    "B": {
+      "x": [],
+      "y": []
+    },
+    "C": {
+      "x": [],
+      "y": []
+    },
+    "D": {
+      "x": [],
+      "y": []
+    }
+  }
 }
 ```

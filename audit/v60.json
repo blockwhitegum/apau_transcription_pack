@@ -1,0 +1,447 @@
+{
+  "E01": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 79.375,
+    "maxima": {
+      "program": 52.5,
+      "eligible": 3,
+      "upper": 75.0
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "3010b939ac2339029d4f3bd4bbde73819d0d882bfa6d2b12ef812093d9e5987c",
+        "program": 52.5,
+        "eligible": 3,
+        "upper": 75.0
+      },
+      {
+        "strategy": "draft",
+        "sha256": "74776b110657cbeac205a83a1cd9e429f2098ef142ef4372053f1b9a79def324",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "c25f77e7f39c55c792342102e8eb551da5bb2820392c031ed26c6fd2a4aca883",
+        "program": 13.125,
+        "eligible": 0,
+        "upper": 13.12
+      },
+      {
+        "strategy": "midi",
+        "sha256": "f77069310951c3f7928c78d69242dcb36d032d6627cdd2ee65364b0fbccd4e44",
+        "program": 39.375,
+        "eligible": 2,
+        "upper": 54.38
+      },
+      {
+        "strategy": "readout",
+        "sha256": "55ddbb491c2c540f65a0271ed5d6e57c1224a4bec9321ae007c5aaea870e8415",
+        "program": 52.5,
+        "eligible": 3,
+        "upper": 75.0
+      }
+    ]
+  },
+  "E02": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 25.875,
+    "maxima": {
+      "program": 18.375,
+      "eligible": 1,
+      "upper": 25.88
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "177df0af6b714ef27b4c11df89f479d144acb36da15cff3422c39642d9813fc3",
+        "program": 18.375,
+        "eligible": 1,
+        "upper": 25.88
+      },
+      {
+        "strategy": "draft",
+        "sha256": "9150e1e4ee665d412bd86600454963463ac93475f59f0270c1625dd0d79968eb",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "6153bea7039350ff17bf6e17cc070954ad488d12a7bb89649f5b601e5674980b",
+        "program": 10.5,
+        "eligible": 1,
+        "upper": 18.0
+      },
+      {
+        "strategy": "midi",
+        "sha256": "56b9db2ad4339d68c3e9ec4979d1f06e240ff26071f94fa07777b400a5dc7f6b",
+        "program": 7.875,
+        "eligible": 0,
+        "upper": 7.87
+      },
+      {
+        "strategy": "readout",
+        "sha256": "9ffa6feae94d0d497b3095121484804ced45cb606c9527456679c37df0405ceb",
+        "program": 18.375,
+        "eligible": 1,
+        "upper": 25.88
+      }
+    ]
+  },
+  "E03": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 65.556,
+    "maxima": {
+      "program": 48.6111,
+      "eligible": 2,
+      "upper": 63.61
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "c29a3c0422e06626e30556dd880c57467d8da21364dde5882138e2ecef890372",
+        "program": 48.6111,
+        "eligible": 2,
+        "upper": 63.61
+      },
+      {
+        "strategy": "draft",
+        "sha256": "52c9f7c97abb1f9a7d35d62e350fa68857175cd4b1f9d7b5d2fb6eea8b01db88",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "c38531544c97f1dfd13da5be6b2388d8d88b472f0aaabc051b97ad1c212d4206",
+        "program": 22.3611,
+        "eligible": 1,
+        "upper": 29.86
+      },
+      {
+        "strategy": "midi",
+        "sha256": "3e4f775fb5fc4e5c6e153af8ade0f76f705c95ad7e6872060103d17237e4777e",
+        "program": 19.4444,
+        "eligible": 1,
+        "upper": 26.94
+      },
+      {
+        "strategy": "readout",
+        "sha256": "09d15c85620d011e8b3c28b2dd57288b5b0c0ef39d90b828b433625d74afdfa1",
+        "program": 48.6111,
+        "eligible": 2,
+        "upper": 63.61
+      }
+    ]
+  },
+  "E04": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 36.806,
+    "maxima": {
+      "program": 29.3056,
+      "eligible": 1,
+      "upper": 36.81
+    },
+    "worst": "midi",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "5c93456f7ec62025a692dbfd64cbefbd2b5e5bf02d0f599d2c78086a49eb9896",
+        "program": 21.3889,
+        "eligible": 1,
+        "upper": 28.89
+      },
+      {
+        "strategy": "draft",
+        "sha256": "43852d6043c2f0f40846435da33d607897a2df1bc4ec17b14fee752ccb60268c",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "3e51da36b89d1b34be663ffc182b15561af087abc5be8e224f278c7760ab1f6a",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "midi",
+        "sha256": "551bd91710c476752b1644240e6b623d98a1042925bcdce7caf5c75f5e2a077f",
+        "program": 29.3056,
+        "eligible": 1,
+        "upper": 36.81
+      },
+      {
+        "strategy": "readout",
+        "sha256": "12d523cc44fedac8c7fc2d52a64214ab75773c01b15ed0d3957156acce762c69",
+        "program": 21.3889,
+        "eligible": 1,
+        "upper": 28.89
+      }
+    ]
+  },
+  "E05": {
+    "n": 5,
+    "unique": 5,
+    "oracle_sections": 28.875,
+    "maxima": {
+      "program": 24.2083,
+      "eligible": 0,
+      "upper": 24.21
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "4fb6ed6e3758a541a87c14f5ed9de11af253fc8ee081610b544029450a185481",
+        "program": 17.6944,
+        "eligible": 0,
+        "upper": 17.69
+      },
+      {
+        "strategy": "draft",
+        "sha256": "d20ecfbaa6aa4a7dfab73a7517eeb1fe2473ef98a586cf3e64d74935039e11d2",
+        "program": 0.0,
+        "eligible": 0,
+        "upper": 0.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "cfad4d54a8e2baa527c98efea5c8c9935738070aed6711a1187f995c84aefb62",
+        "program": 10.6944,
+        "eligible": 0,
+        "upper": 10.69
+      },
+      {
+        "strategy": "midi",
+        "sha256": "323d8d317676316a124cdb6199c88751662ef60db7b39dfa17b82d049ac6f0c2",
+        "program": 16.4306,
+        "eligible": 0,
+        "upper": 16.43
+      },
+      {
+        "strategy": "readout",
+        "sha256": "4200c6605c5f76fd2b0b432310a902a2ca8939a5f5373a3923d3695d4ea5a552",
+        "program": 24.2083,
+        "eligible": 0,
+        "upper": 24.21
+      }
+    ]
+  },
+  "U01": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 100.0,
+    "maxima": {
+      "program": 70.0,
+      "eligible": 4,
+      "upper": 100.0
+    },
+    "worst": "readout",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "b4ace2f4fc9c1052d604087d2e9c5af86dcfd3046ea62e74cda4eee48adb3d27",
+        "program": 61.0,
+        "eligible": 4,
+        "upper": 91.0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "44b36b54b1b68ee528233a45e8e981a67e4d59442a9462ed383cf58732f5572b",
+        "program": 66.0,
+        "eligible": 4,
+        "upper": 96.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "cfc291be4d8017100e39afdb631aaf94f6f7a87499c2c45668f84f7bd3da65c1",
+        "program": 23.0,
+        "eligible": 2,
+        "upper": 38.0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "d5ccf69be9d2f5fcbf405d866ea15c1cc91ec121510e8feb3bf8865ee1c6c293",
+        "program": 70.0,
+        "eligible": 4,
+        "upper": 100.0
+      }
+    ]
+  },
+  "U02": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 95.0,
+    "maxima": {
+      "program": 62.5,
+      "eligible": 4,
+      "upper": 92.5
+    },
+    "worst": "alt2",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "6625c6201fe5ad4846ff8544084fddcd65ccd0dd3fad1c4685a0488c89731be2",
+        "program": 48.0,
+        "eligible": 3,
+        "upper": 70.5
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "7c9e294c5c71de58bb4694f2afee7ab04a1f55c133b5b7a3803f975994ba258b",
+        "program": 62.5,
+        "eligible": 4,
+        "upper": 92.5
+      },
+      {
+        "strategy": "metric",
+        "sha256": "d1990c0dea925496006fde580644333711f676e165644e7772462e817b42435d",
+        "program": 18.0,
+        "eligible": 1,
+        "upper": 25.5
+      },
+      {
+        "strategy": "readout",
+        "sha256": "03c9e0fee0a8601567ff38bda28244957e76cafcf6683841b21ba48fb023433e",
+        "program": 48.0,
+        "eligible": 3,
+        "upper": 70.5
+      }
+    ]
+  },
+  "U03": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 98.0,
+    "maxima": {
+      "program": 64.0,
+      "eligible": 3,
+      "upper": 86.5
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "785261fb4540e46c8514573c4e7daabf1431b2693cbf6a87f95b004aa2357437",
+        "program": 64.0,
+        "eligible": 3,
+        "upper": 86.5
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "3b4a1c08b517959f1248dcbea15a005ef8109f41daa816f441e3a7cdb8bf3272",
+        "program": 56.0,
+        "eligible": 3,
+        "upper": 78.5
+      },
+      {
+        "strategy": "metric",
+        "sha256": "52f3a6e0cd5d165d6dd144620a3355acc2b972c3a0a2a766f7ae18511e90f61f",
+        "program": 26.0,
+        "eligible": 0,
+        "upper": 26.0
+      },
+      {
+        "strategy": "readout",
+        "sha256": "8e1f2d82fe2edbb1cbb46271e958a75aae0074166cbdb75aacb1360801590a9f",
+        "program": 60.0,
+        "eligible": 3,
+        "upper": 82.5
+      }
+    ]
+  },
+  "U04": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 28.5,
+    "maxima": {
+      "program": 21.0,
+      "eligible": 1,
+      "upper": 28.5
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "d532d42b7bf5941d027110d997e307d70fc837eccb97dd0c8357f99a4408ec64",
+        "program": 21.0,
+        "eligible": 1,
+        "upper": 28.5
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "5b12e38389479b3f9ff0ebaab259a93dce1375127194d6c8a8ea925508f5ce1e",
+        "program": 21.0,
+        "eligible": 1,
+        "upper": 28.5
+      },
+      {
+        "strategy": "metric",
+        "sha256": "667ab425dfa95d470aa1fc133529a2f68b8f6b599c456f74ae68a52f42b5e76c",
+        "program": 19.0,
+        "eligible": 1,
+        "upper": 26.5
+      },
+      {
+        "strategy": "readout",
+        "sha256": "852608ca7d995e78bfcf1f8c63366fae778991bdd90e0b2172123517c275e396",
+        "program": 21.0,
+        "eligible": 1,
+        "upper": 28.5
+      }
+    ]
+  },
+  "U05": {
+    "n": 4,
+    "unique": 4,
+    "oracle_sections": 66.0,
+    "maxima": {
+      "program": 51.0,
+      "eligible": 2,
+      "upper": 66.0
+    },
+    "worst": "alt1",
+    "trials": [
+      {
+        "strategy": "alt1",
+        "sha256": "f3dfabdff55640067ef1b5e346592ab4ea82b9226a21dba2bfe33363c290bfce",
+        "program": 51.0,
+        "eligible": 2,
+        "upper": 66.0
+      },
+      {
+        "strategy": "alt2",
+        "sha256": "6d21de1b18fcd2b7dc1fc1ff2762750ebe5388c35e7c23ae2fc031ececb555b6",
+        "program": 51.0,
+        "eligible": 2,
+        "upper": 66.0
+      },
+      {
+        "strategy": "metric",
+        "sha256": "06ac49c8ed0c2768072d9c47e75e9f45f204abc7e7a1c680d831aaed2d510d40",
+        "program": 14.0,
+        "eligible": 1,
+        "upper": 21.5
+      },
+      {
+        "strategy": "readout",
+        "sha256": "d3599f75f1e3f77e9660aae75c1234a215524bda5dcb9994b9140b8608f5afd1",
+        "program": 51.0,
+        "eligible": 2,
+        "upper": 66.0
+      }
+    ]
+  }
+}

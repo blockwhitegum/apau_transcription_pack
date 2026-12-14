@@ -5,7 +5,9 @@
     "A02  BASS",
     "A10R DRUMS",
     "A06  MELLOW FM",
-    "A08  E.P"
+    "A08  E.P",
+    "A04  VOCAL",
+    "A16  CHOIR"
   ],
   "tempo_points": [
     [

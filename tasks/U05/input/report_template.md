@@ -29,6 +29,24 @@
   "slot": null,
   "project_s": null,
   "bed_s": null,
-  "retake": null
+  "retake": null,
+  "duets": {
+    "A": {
+      "x": [],
+      "y": []
+    },
+    "B": {
+      "x": [],
+      "y": []
+    },
+    "C": {
+      "x": [],
+      "y": []
+    },
+    "D": {
+      "x": [],
+      "y": []
+    }
+  }
 }
 ```

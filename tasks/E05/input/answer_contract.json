@@ -38,5 +38,12 @@
   "gate_tolerance": 8,
   "onset_tolerance": 12,
   "all_parts_nonempty": true,
-  "tempo_tolerance_bpm": 0.02
+  "tempo_tolerance_bpm": 0.02,
+  "scoring": {
+    "repair_max_per_section": 12.5,
+    "ready_if_distance_zero": 5,
+    "ready_if_distance_one_and_both_anchors": 2.5,
+    "review_max_distance": 1,
+    "required_recovered_anchors": 2
+  }
 }

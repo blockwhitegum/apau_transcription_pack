@@ -1,4 +1,4 @@
-# APAU Transcription v6 · Listening and MIDI repair
+# APAU Transcription v6.1 · Listening and MIDI repair
 
 **English** · [简体中文](README.zh-CN.md)
 
@@ -6,20 +6,26 @@
 
 **Private evaluation pilot.** This repository contains candidate solutions. Give the respondent **only** the selected task’s `input/` directory within the authorized evaluation setting. Do not distribute the checkout, examiner archives, workbook or listening desk. No model training. Public redistribution rights have not been verified.
 
-Ten independent tasks use 14 stereo, 24-bit WAV excerpts from ten transcribed projects. The main mixes total 534.504 seconds. All prompts and reports are in Chinese. Listening tasks ask for a rehearsal decision supported by timed observations; editing tasks require correcting a flawed cue score without erasing valid attacks, rests or part exchanges.
+Ten independent tasks use 14 stereo, 24-bit WAV excerpts from ten transcribed projects. The main mixes total 534.504 seconds. All prompts and reports are in Chinese. Listening tasks ask for a rehearsal decision supported by timed observations and paired short transcriptions; editing tasks require correcting a flawed cue score without erasing valid attacks, rests or part exchanges.
+
+## The 30-point check
+
+In v6.0, numeric-only trials exceeded 30 automated points on six tasks. Allowing full credit for every eligible review raised that count to seven. In v6.1, the highest upper bound among **900 local development trials** (865 distinct submissions by file hash) is **26.86/100**. This is a regression result, **not** an independent model benchmark or a guarantee against arbitrary code.
+
+The U tasks now require two lines of timed pitches per section (40 lines, 339 onsets). The E tasks use five new drafts; repair progress and section readiness are scored separately. The E03 stems are reviewer-only. Only 12 of the 14 WAV files go into respondent packages. See the [test protocol and results](audit/README.md) and [source coverage](docs/工程利用率.md) in Chinese.
 
 ## Tasks
 
 | ID | Level | Mix (s) | Decision or edit | Additional media |
 |---|:---:|---:|---|---|
-| [U01](tasks/U01/input/prompt.md) | L1 | 16.000 | Can the two violin parts move in parallel? | — |
+| [U01](tasks/U01/input/prompt.md) | L2 | 16.000 | Can the two violin parts move in parallel? | — |
 | [U02](tasks/U02/input/prompt.md) | L2 | 117.000 | Can a six-bar bass line reuse an earlier passage? | — |
 | [U03](tasks/U03/input/prompt.md) | L2 | 44.000 | Where should the loop click begin? | — |
 | [U04](tasks/U04/input/prompt.md) | L3 | 54.000 | Find the first sustained note that breaks a fixed transposition. | — |
 | [U05](tasks/U05/input/prompt.md) | L3 | 155.000 | Align two versions before deciding whether to patch a vocal phrase. | Backing track |
 | [E01](tasks/E01/input/prompt.md) | L2 | 29.538 | Preserve the offset between mallet responses and lead cues. | Draft MIDI |
 | [E02](tasks/E02/input/prompt.md) | L2 | 26.667 | Repair guitar double stops and the handoff to vocals. | Draft MIDI, backing track |
-| [E03](tasks/E03/input/prompt.md) | L3 | 36.364 | Undo linked quantization of the kick and bass. | Draft MIDI, drum and bass stems |
+| [E03](tasks/E03/input/prompt.md) | L3 | 36.364 | Undo linked quantization of the kick and bass. | Draft MIDI |
 | [E04](tasks/E04/input/prompt.md) | L3 | 29.268 | Resolve pickups, alternating voices and unison across two cue tracks. | Draft MIDI |
 | [E05](tasks/E05/input/prompt.md) | L3 | 26.667 | Repair the vocal, guitar and bass exchange. | Draft MIDI |
 
@@ -51,6 +57,6 @@ Omit `--task` for one ZIP per task. `dist/input/` contains candidate-only archiv
 
 ## Validation boundary
 
-85 automated checks passed: 80 scoring regressions and 5 release checks. Both sets of ten archives were built and verified locally. All 14 WAV and 10 MIDI files match the local v6 media byte for byte. The repository excludes original DAW sessions, the full MP3 collection, workstation paths, internal links and unrelated source filenames.
+94 automated checks passed: 80 scoring regressions, 5 release checks and 9 v6.1 acceptance checks. Both sets of ten archives were built and verified locally. The 14 WAV files and 5 reference MIDIs are unchanged. The workbook retains its original filename but contains v6.1. The repository excludes original DAW sessions, the full MP3 collection, workstation paths, internal links and unrelated source filenames.
 
 Human listening sign-off, native REAPER round-trip, real-browser playback and blind model runs are pending. Difficulty labels are provisional. See the [Chinese handoff guide](docs/工程交接.md) for the review workflow and failure cases.

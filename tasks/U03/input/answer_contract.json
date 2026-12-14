@@ -153,5 +153,145 @@
       "return_s",
       "lead_beats"
     ]
+  },
+  "duets": {
+    "A": {
+      "x": {
+        "role": "长音之前至长音的主唱起音，重复字也记",
+        "window": [
+          20.9,
+          25.95
+        ],
+        "register": [
+          55,
+          74
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "慢段后半部低弦有调长音线，按大提琴声区记",
+        "window": [
+          15.9,
+          25.95
+        ],
+        "register": [
+          43,
+          65
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "B": {
+      "x": {
+        "role": "高音跑句及落稳后两轮回转的高八度",
+        "window": [
+          28.62,
+          33.26
+        ],
+        "register": [
+          80,
+          96
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "同处较低的第二弦乐线，过门先在中区，落稳时跳至高区，跟完两轮",
+        "window": [
+          28.62,
+          33.26
+        ],
+        "register": [
+          55,
+          80
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "C": {
+      "x": {
+        "role": "循环第一轮的有调贝斯，含切分、同音重拨",
+        "window": [
+          29.1,
+          31.37
+        ],
+        "register": [
+          26,
+          42
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "钢琴每次发音组的最低音，独立单击也写",
+        "window": [
+          29.1,
+          31.37
+        ],
+        "register": [
+          43,
+          63
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "D": {
+      "x": {
+        "role": "入唱前最后一串清亮的金属敲击高音",
+        "window": [
+          35.6,
+          36.84
+        ],
+        "register": [
+          80,
+          102
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "接回的主唱首句，按字头拆音",
+        "window": [
+          36.55,
+          39.45
+        ],
+        "register": [
+          52,
+          70
+        ],
+        "tolerance": 0.08
+      }
+    }
+  },
+  "scoring": {
+    "field_weight_multiplier": 0.25,
+    "duet_weight_multiplier": 0.75,
+    "review_min_each_line_F": 0.6,
+    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "unit": "[mix seconds, MIDI integer]",
+    "count": [
+      3,
+      64
+    ],
+    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "fields_by_section": {
+      "A": [
+        "v_s",
+        "v_pitch",
+        "kick_s"
+      ],
+      "B": [
+        "run_s",
+        "run"
+      ],
+      "C": [
+        "grid_s",
+        "bpm",
+        "bass"
+      ],
+      "D": [
+        "lead_beats",
+        "return_s",
+        "bars",
+        "cue"
+      ]
+    }
   }
 }

@@ -204,5 +204,149 @@
       "edit_delta",
       "check_s"
     ]
+  },
+  "duets": {
+    "A": {
+      "x": {
+        "role": "第一遍主唱开头至短回折",
+        "window": [
+          7.5,
+          10.4
+        ],
+        "register": [
+          51,
+          69
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "第二遍主唱上方叠唱的下声部，单独出现时取该音，别把主唱算在内",
+        "window": [
+          28.55,
+          31.26
+        ],
+        "register": [
+          63,
+          76
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "B": {
+      "x": {
+        "role": "第一遍长音区的完整主唱，包括夹在中间的短字",
+        "window": [
+          22.5,
+          26.6
+        ],
+        "register": [
+          53,
+          70
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "第二遍长音区的完整主唱，同音重起要分开",
+        "window": [
+          43.35,
+          47.44
+        ],
+        "register": [
+          53,
+          70
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "C": {
+      "x": {
+        "role": "第二遍开头延伸到下一组的独立低音",
+        "window": [
+          30.95,
+          34.15
+        ],
+        "register": [
+          29,
+          46
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "上方叠唱中较低的一线，单独出现时取该音",
+        "window": [
+          30.95,
+          34.15
+        ],
+        "register": [
+          60,
+          78
+        ],
+        "tolerance": 0.08
+      }
+    },
+    "D": {
+      "x": {
+        "role": "第二遍尾音下的低音线，短重击不可合并",
+        "window": [
+          43.4,
+          47.35
+        ],
+        "register": [
+          28,
+          46
+        ],
+        "tolerance": 0.08
+      },
+      "y": {
+        "role": "第二遍尾部叠唱的最上音，与主唱分开",
+        "window": [
+          43.4,
+          47.35
+        ],
+        "register": [
+          65,
+          81
+        ],
+        "tolerance": 0.08
+      }
+    }
+  },
+  "scoring": {
+    "field_weight_multiplier": 0.25,
+    "duet_weight_multiplier": 0.75,
+    "review_min_each_line_F": 0.6,
+    "pairing": "ordered contiguous 3-note groups; minimum of x and y group F1",
+    "unit": "[mix seconds, MIDI integer]",
+    "count": [
+      3,
+      64
+    ],
+    "points_meaning": "Each fields.*.points is a weight, not extra credit. W = sum of weights in the section; Q = weighted locator points. Score = 0.25 Q + 0.75 W min(Fx, Fy).",
+    "fields_by_section": {
+      "A": [
+        "heads_s",
+        "drop_s",
+        "drop",
+        "trial"
+      ],
+      "B": [
+        "long1_s",
+        "long2_s",
+        "long1",
+        "long2",
+        "break_no"
+      ],
+      "C": [
+        "low",
+        "low_s",
+        "bass_plan"
+      ],
+      "D": [
+        "tail_delta",
+        "edit_delta",
+        "check_s",
+        "vocal_plan"
+      ]
+    }
   }
 }

@@ -33,6 +33,24 @@
   "tail_delta": null,
   "edit_delta": null,
   "check_s": null,
-  "vocal_plan": null
+  "vocal_plan": null,
+  "duets": {
+    "A": {
+      "x": [],
+      "y": []
+    },
+    "B": {
+      "x": [],
+      "y": []
+    },
+    "C": {
+      "x": [],
+      "y": []
+    },
+    "D": {
+      "x": [],
+      "y": []
+    }
+  }
 }
 ```

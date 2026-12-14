@@ -1,5 +1,5 @@
 {
-  "version": "6.0",
+  "version": "6.1",
   "as_of": "2026-12-14",
   "status": "PRIVATE_PILOT_PENDING_LISTENING_AND_RIGHTS_REVIEW",
   "tasks": [
@@ -29,18 +29,22 @@
   },
   "integrity": {
     "manifest": "dist/manifest.json",
-    "manifest_sha256": "f7aad80ce234aa82b6397614f6d6eecbf0e4d0bd8af877dc55540e0110d7eaca",
+    "manifest_sha256": "5eb8ce531bdecfabffb37a0d4bbff00b9a92611c6e129e20c4d2fd0f04b7270d",
     "files": 156,
     "wav_count": 14,
     "midi_count": 10,
-    "media_byte_identical_to_local_v6": true,
-    "workbook_tabs": 13,
+    "workbook_tabs": 15,
     "formula_cache_checks": 40,
     "offline_desk_checks": {
       "media_paths": 14,
-      "listening_windows": 53,
+      "listening_windows": 84,
       "synth_preview_operations": 34
-    }
+    },
+    "wav_count_candidate": 12,
+    "wav_count_reviewer_only": 2,
+    "unchanged_wav_vs_v60": 14,
+    "unchanged_reference_midi_vs_v60": 5,
+    "changed_draft_midi_vs_v60": 5
   },
   "local_tests": {
     "scoring_regressions_passed": 80,
@@ -48,7 +52,9 @@
     "verified_candidate_archives": 10,
     "verified_evaluator_archives": 10,
     "unpacked_reference_runs_pending_review": 10,
-    "mock_votes_only": true
+    "mock_votes_only": true,
+    "revision_checks_passed": 9,
+    "total_passed": 94
   },
   "pending": [
     "human_reference_listening_and_signoff",
@@ -59,5 +65,57 @@
     "organizer_delivery_format_confirmation"
   ],
   "training_use": false,
-  "submitted_to_organizer": false
+  "submitted_to_organizer": false,
+  "listening_duet_lines": 40,
+  "listening_duet_onsets": 339,
+  "reference_midi_onsets": 688,
+  "source_coverage": {
+    "inventoried_projects": 110,
+    "selected_projects": 10,
+    "reference_tracks": 48,
+    "note_bearing_tracks_selected_projects": 253,
+    "main_source_seconds": 2310.207,
+    "selected_mp3_files": 12
+  },
+  "code_only_development_checks": {
+    "threshold_per_task": 30,
+    "base_version": "6.0",
+    "base_sha": "b69be5bace5aba7b13415e4c700c3dfbfa530027",
+    "baseline_combinations": 45,
+    "baseline_tasks_over_30_program": 6,
+    "baseline_tasks_over_30_including_eligible": 7,
+    "transfer_combinations": 45,
+    "expanded_combinations": 900,
+    "distinct_expanded_submissions_by_task": 865,
+    "maximum_upper_by_task": {
+      "U01": 26.86,
+      "U02": 15.62,
+      "U03": 22.75,
+      "U04": 9.0,
+      "U05": 12.75,
+      "E01": 19.75,
+      "E02": 19.11,
+      "E03": 19.96,
+      "E04": 16.64,
+      "E05": 20.39
+    },
+    "passing_local_matrix": true,
+    "independent_blind_model_runs": 0,
+    "all_eligible_evidence_assumed_full": true,
+    "real_evidence_reviews": 0,
+    "verified_from_candidate_zips": true,
+    "scope": "Local numeric proxies and frozen guesses; not a proof for arbitrary code or independent blind models.",
+    "files": {
+      "audit/adapted.py": "5502222e56dc7e8b3d2017c5679a3a5e1d57175946a0fbb7b58ba61f6076f945",
+      "audit/evaluate.py": "0ffd2fccd6cac825ad66c33f1c0f9e9746c2bde6822e17c9a7db1deab16a2d76",
+      "audit/measure.py": "cd9a9fab6e649d3b3c0d07ebcc39256f4caf205069684adb143af50d17c34a4b",
+      "audit/README.md": "c03aa0e0977c601c3fac9ebfe4c76558cca5295b0fb1253e46c0d0e1e852e99a",
+      "audit/requirements.txt": "aa9730639708380bc256f9045e385221026213ab303cd0c3acad47ed5c49afb5",
+      "audit/transfer.json": "3665b23b825010696845722ef8c091ee4970a22fb76d095655be326374241e5f",
+      "audit/trials.py": "c1b3f29598e0971fff61f61ff8de8f11a4bd6cf3e8201cea6f5ec4288019a854",
+      "audit/unpack.py": "9ce0e8f3cb3eb33f4af60d6f1f5e4f6a269b35282da98d51cb42a6a6bf9711a0",
+      "audit/v60.json": "05beb370bdf3085ffe87c4e3c0cb1d0d105d02ae45656942ec904e12c1a87ed9",
+      "audit/v61.json": "7be98d7b73a3f6808cce48a1df104615be116348293b373a4de0ca4931237bf8"
+    }
+  }
 }

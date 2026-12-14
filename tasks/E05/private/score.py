@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """离线评分。仅解析提交中的数据；不调用外部服务。编辑题需 Python 的 mido 包。"""
-import argparse,bisect,collections,hashlib,io,json,math,re,sys
+import argparse,bisect,collections,io,json,math,re,sys
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 class Invalid(ValueError): pass
@@ -32,17 +32,6 @@ def parse(p,edit):
    if type(values)!=dict:raise Invalid('JSON 根必须是对象')
   except (ValueError,RecursionError) as ex:warnings.append(str(ex));values={}
  return values,sections,warnings
-
-def atom(v,g,t):
- if g is None:return float(v is None)
- if type(g)==str:return float(type(v)==str and v==g)
- if type(v) not in [int,float] or abs(v)>1e8 or not math.isfinite(v):return 0.
- if t is None:return float(v==g)
- diff=abs(v-g);return 1. if diff<=t+1e-9 else .5 if diff<=2*t+1e-9 else 0.
-def part(v,g,t):
- if type(g)!=list:return atom(v,g,t)
- if type(v)!=list or len(v)!=len(g):return 0.
- return sum(atom(x,y,t) for x,y in zip(v,g))/len(g)
 
 def midicheck(path,d):
  import mido
@@ -99,23 +88,17 @@ def value_review(v,mode):
 def evaluate(sub,reviews=None,base=HERE):
  d=read(base/'rubric.json');edit=d['id'].startswith('E'); sub=Path(sub);answers,sections,warn=parse(sub/'report.md',edit)
  gates={};weights={};detail={};out={'id':d['id'],'warnings':warn,'rows':detail};raw={}
- if edit:
-  try:ev=midicheck(sub/'fixed.mid',d)
-  except ImportError: return dict(status='EVAL_ERROR',error='编辑题评分需安装 mido。')
-  except Exception as err:return dict(id=d['id'],status='HARD_FAIL',total=0,error='无效 MIDI：'+str(err))
-  missing,extra=diff(ev,d);out['missing']=missing;out['extra']=extra
-  for i,r in enumerate(d['rows']):
-   key=r['letter'];mm=[list(n)for n in missing if zone(n[1],d)==i];xx=[list(n)for n in extra if zone(n[1],d)==i];dist=len(mm)+len(xx);before=r['baseline'];gain=max(0,1-dist/before)
-   weights[key]=17.5*gain;gates[key]=bool(gain>0 and not any(e in mm for e in r['anchors']))
-   detail[key]=dict(draft_distance=before,submitted_distance=dist,program=round(weights[key],4))
- else:
-  for r in d['rows']:
-   key=r['letter'];total=0;factors={}
-   for f in r['fields']:
-    k=f['key'];score=part(answers[k],f['gt'],f['tol']) if k in answers else 0.
-    if not all(raw.get(c,0)>=.5 for c in f['needs']):score=0.
-    raw[k]=score;total+=f['points']*score;factors[k]=round(score,5)
-   weights[key]=total;gates[key]=all(raw.get(c,0)>=.5 for c in r['need']);detail[key]=dict(factors=factors,program=round(total,4))
+ try:ev=midicheck(sub/'fixed.mid',d)
+ except ImportError: return dict(status='EVAL_ERROR',error='编辑题评分需安装 mido。')
+ except Exception as err:return dict(id=d['id'],status='HARD_FAIL',total=0,error='无效 MIDI：'+str(err))
+ missing,extra=diff(ev,d);out['missing']=missing;out['extra']=extra
+ for i,r in enumerate(d['rows']):
+  key=r['letter'];mm=[list(n)for n in missing if zone(n[1],d)==i];xx=[list(n)for n in extra if zone(n[1],d)==i];dist=len(mm)+len(xx);before=r['baseline'];gain=max(0,1-dist/before)
+  anchors_ok=not any(e in mm for e in r['anchors'])
+  ready=5.0 if dist==0 else 2.5 if dist==1 and anchors_ok else 0.0
+  weights[key]=12.5*gain+ready;gates[key]=dist<=1 and anchors_ok
+  detail[key]=dict(draft_distance=before,submitted_distance=dist,anchors_ok=anchors_ok,
+                   repair_points=round(12.5*gain,4),ready_points=ready,program=round(weights[key],4))
  prog=sum(weights.values());out['program']=round(prog,4);staff=0;pending=[];bad=[]
  for r in d['rows']:
   k=r['letter'];item=detail[k];item['mode']=r['mode'];item['evidence_eligible']=gates[k] and bool(sections[k]);item['review']=0
